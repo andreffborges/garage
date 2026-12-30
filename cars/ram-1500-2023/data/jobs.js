@@ -2,11 +2,13 @@
 import { front } from './procedures.js';
 import service from './service/jobs.js';
 import everyday from './everyday/jobs.js';
+import causes from './causes/jobs.js';
 
 const belts = { area: 'bay', files: ['engine_front'], view: front };
 export default {
   ...service,
   ...everyday,
+  ...causes,
   beltNoise: {
     name: 'Belt slips or squeals', ...belts, part: 'accessoryBelt', parts: [], procedures: [],
     related: [['mainBelt', 'If you already know that the belts are worn.']],

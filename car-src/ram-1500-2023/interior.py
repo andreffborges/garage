@@ -135,16 +135,16 @@ alone('dash_top_bolts', [bolt((x, 13.42, -5.98), (0, 1, 0), .06, .3) for x in (-
 # instruments: two dials and the screen between them
 C = V(4.2, 12.72, -8.15)
 dials = [slab(rect(C[0] - 1.66, C[0] + 1.66, 12.04, 13.38, .3), C[2], .35, piano)]
-for s, part in ((1, .55), (-1, .3)):
+for s, name in ((1, 'tachometer_needle'), (-1, 'speedometer_needle')):
     p = C + V(s * 1.05, 0, 0)
     dials += [ringed(.54, .6, p, E, .07, silver), ringed(.0001, .52, p, E, .012, hard, 40)]
     for i in range(25):
         t = math.radians(225 - i * 270 / 24)
         d = V(-math.cos(t), math.sin(t), 0)                   # seen from the driver's seat, left is the truck's left
         dials.append(brick(p + d * (.42 if i % 3 else .37) + V(0, 0, -.014), d, E, .02 if i % 3 else .035, .012, .09 if i % 3 else .14, white))
-    t = math.radians(225 - part * 180)
+    t = math.radians(225)                                     # at zero
     d = V(-math.cos(t), math.sin(t), 0)
-    dials += [brick(p + V(0, 0, -.04), d, E, .035, .02, .4, red), rod(p, p + V(0, 0, -.06), .07, hard)]
+    alone(name, brick(p + V(0, 0, -.04), d, E, .035, .02, .4, red), rod(p, p + V(0, 0, -.06), .07, hard))
 dials += [slab(rect(C[0] - .4, C[0] + .4, 12.25, 13.2, .05), C[2] - .012, .02, screen), slab(rect(C[0] - .22, C[0] + .22, 12.62, 12.9, .05), C[2] - .018, .01, blue)]
 alone('instrument_cluster', dials)
 alone('instrument_cluster_screws', [bolt((x, 12.12, -8.16), E, .05, .25) for x in (2.68, 5.72)])
@@ -176,6 +176,12 @@ alone('shifter', slab(rect(1.8, 2.72, 11.37, 11.91, .1), S0[2], .7, piano), knob
       slab(rect(2.36, 2.64, 11.42, 11.49, .02), S0[2] - .02, .03, hard), [slab(rect(x - .025, x + .025, 11.82, 11.87, .01), S0[2] - .008, .01, white) for x in (2.6, 2.47, 2.34, 2.21)])
 alone('shifter_bezel', cut(slab(rect(1.75, 2.77, 11.32, 11.96, .12), S0[2] - .05, .16, silver), slab(rect(1.81, 2.71, 11.38, 11.9, .09), S0[2] - .3, .6, silver)))
 alone('shifter_bolts', [bolt((x, y, S0[2] + .7), (0, 0, 1), .04, .15) for x in (1.88, 2.64) for y in (11.44, 11.84)])
+# the start button sits in a trim piece of its own, between the gauges and the middle, over the shifter
+K0, B = V(2.1, 12.36, -8.84), V(0, 0, -1)
+trim = slab(round_off([(1.74, 11.99), (2.52, 11.99), (2.44, 12.3), (2.44, 13.36), (1.76, 13.36)], .05), K0[2] - .02, .1, hard, .08, 12.36)
+alone('start_button_trim', cut(trim, rod(K0 + B * .5, K0 - B * .5, .27, hard, 40)))
+alone('start_button', rod(K0 + B * .035, K0 - B * .16, .165, piano, 36), ringed(.17, .262, K0, E, .05, silver), rod(K0 - B * .001, K0 - B * .3, .255, hard, 36),
+      [slab(rect(K0[0] - w, K0[0] + w, K0[1] + y - .012, K0[1] + y + .012, .005), K0[2] - .042, .008, white) for y, w in ((.055, .065), (0, .08), (-.055, .055))])
 alone('light_switch', slab(rect(6.8, 7.5, 11.4, 12.0, .1), -8.52, .5, hard), knob((7.12, 11.7, -8.52), E, .19, .16), box((7.38, 11.55, -8.56), (7.44, 11.85, -8.4), silver))
 # knee panel below the column, glove boxes
 knee = loft('tool', [[(2.05, 11.25, -8.98), (6.55, 11.25, -8.8), (6.55, 11.25, -8.62), (2.05, 11.25, -8.8)], [(2.05, 10.5, -9.05), (6.55, 10.5, -8.85), (6.55, 10.5, -8.67), (2.05, 10.5, -8.87)], [(2.15, 9.15, -8.3), (6.45, 9.15, -8.15), (6.45, 9.15, -7.97), (2.15, 9.15, -8.12)]], hard)
@@ -378,10 +384,10 @@ put('sun_visor', loft('tool', [[(x, y - .0, z) for x, z in ((1.1, -12.75), (5.9,
 alone('rearview_mirror', rod((0, 17.75, -11.5), (0, 17.15, -12.0), .07, hard), pillow([((0, y, -12.1 - (y - 17.0) * .15), w, .12, 0) for y, w in ((16.75, 1.1), (16.85, 1.25), (17.1, 1.28), (17.3, 1.22), (17.38, 1.05))], (1, 0, 0), E, hard), slab(rect(-1.15, 1.15, 16.83, 17.3, .12), -12.26, .02, chrome, -.15))
 # pillar trim follows the inner side of the cab
 strip = lambda pts, mat: sheet(cab, pts, 'x', 5, 12, mat, -.42, .1)
-put('a_pillar_trim', strip([(-5.5, 13.96), (-6.55, 13.96), (-10.0, 17.0), (-11.9, 18.1), (-11.2, 18.1), (-9.2, 17.0)], grey))
+put('a_pillar_trim', strip([(-5.3, 13.96), (-6.85, 13.96), (-8.05, 14.92), (-9.4, 15.8), (-10.7, 16.55), (-11.9, 17.1), (-13.1, 17.5), (-14.5, 17.75), (-16.35, 17.83), (-16.35, 18.1), (-11.2, 18.1), (-9.2, 17.0)], grey))
 put('b_pillar_trim', strip([(-16.35, 13.96), (-17.95, 13.96), (-17.95, 18.1), (-16.35, 18.1)], grey), prism(round_off([(-16.35, 13.72), (-17.95, 13.72), (-17.95, 7.0), (-16.35, 7.0)], .1), 'x', 8.42, 8.5, hard), box((8.49, 7.0, -17.3), (8.6, 13.7, -16.9), hard))
 put('c_pillar_trim', strip([(-26.2, 13.96), (-28.2, 13.96), (-27.9, 17.0), (-27.2, 18.1), (-25.6, 18.1), (-26.0, 17.3)], grey), prism(round_off([(-27.55, 13.72), (-28.55, 13.72), (-28.55, 7.0), (-27.5, 7.0)], .1), 'x', 8.62, 8.72, hard))
-put('grab_handle', tube('tool', [(7.62, 14.6, -9.0 + .75), (7.35, 14.85, -8.6), (7.25, 15.7, -9.6), (7.4, 16.3, -10.5)], .11, grey, sides=12))
+put('grab_handle', tube('tool', [(8.0, 15.15, -8.0), (7.45, 15.55, -8.3), (7.1, 16.6, -9.95), (7.45, 16.95, -10.5)], .11, grey, sides=12))
 rear = slab(round_off([(-8.3, 7.0), (8.3, 7.0), (8.3, 12.6), (7.4, 14.2), (-7.4, 14.2), (-8.3, 12.6)], .3), -28.66, .06, hard)
 hump = cut(slab(rect(-7.15, -.4, 9.0, 14.1, .25), -28.6, 1.42, hard), slab(rect(-7.07, -.48, 9.08, 14.02, .2), -28.8, 1.55, hard))
 cut(rear, box((-7.05, 9.1, -29), (-.5, 14.0, -28), hard))

@@ -26,6 +26,12 @@ export default {
   coolantPoison: 'Coolant is poisonous and tastes sweet. Keep children and pets away, wear gloves and safety glasses, and wash it off your skin.',
   brakeFluidSkin: 'Brake fluid harms skin, eyes and paint. Wear gloves and safety glasses, and rinse spilled fluid off with water at once.',
   airbagWait: 'After you disconnect the battery, wait two minutes before you work on the dash. An airbag that goes off can kill.',
-  bulbHot: 'Turn the light off and let the bulb cool. It gets hot enough to burn you.',
   wiperArm: 'Never let a wiper arm snap back without its blade. It cracks the windshield.',
+  steam: 'Never open the hood while steam comes out, and never open the radiator cap while the engine is warm. Hot coolant sprays out and burns.',
+  parkedRunning: 'Shift to Park and set the parking brake before you start the engine. Nobody may stand in front of the truck or right behind it.',
+  pedalFirst: 'Press the brake pedal with the engine running before you drive. If it isn’t firm and high, or metal grinds on metal, don’t drive.',
+  roadTest: 'Test only on an empty road, within the speed limit, and keep both hands on the steering wheel. Have a helper watch and listen.',
+  brakeHot: 'Brakes and wheels get hot enough to burn you. Don’t touch them after a drive.',
+  shiftWatch: 'Nobody may stand in front of the truck or behind it while the helper shifts. Keep hands and clothes away from the belts and the fan.',
+  stopSafe: 'Pull over where nobody can hit you, and turn the hazard lights on.',
 };

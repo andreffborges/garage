@@ -669,6 +669,7 @@ def save(path, group):
             with bpy.context.temp_override(object=o, active_object=o):
                 bpy.ops.object.modifier_apply(modifier=mod.name)
         o.select_set(True)
+    lift(group)
     bpy.ops.export_scene.gltf(filepath=path, use_selection=True, export_yup=True, export_apply=True)
 
 

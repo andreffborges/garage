@@ -1,17 +1,18 @@
 // Reusable blocks of steps: id: { name, safety: ['id'], supplies: ['...'], steps: [{ part, do, tools, specs, stuck, view, motion, removes, fits }] }. Example: data/battery/procedures.js
 import service from './service/procedures.js';
 import everyday from './everyday/procedures.js';
+import causes from './causes/procedures.js';
 // The front of the engine, from between the headlights
-export const front = { from: [2.4, 10.4, 12.6], at: [0.9, 8.4, 2.3] };
+export const front = { from: [2.4, 10.654, 12.6], at: [0.9, 8.654, 2.3] };
 
-const batteryView = { from: [2.2, 15.2, 2.6], at: [5.7, 11.3, -1.2] };
-const springView = { from: [3.6, 9.8, 8.4], at: [2.0, 8.9, 2.3] }, hydraulicView = { from: [2.4, 8.4, 7.6], at: [1.4, 7.9, 2.3] }, stopView = { from: [2.6, 9.2, 6.8], at: [1.6, 8.5, 2.0] };
-const strutView = { from: [2.0, 9.3, 7.6], at: [1.2, 8.7, 2.3] }, springBoltView = { from: [3.0, 8.7, 6.8], at: [2.2, 8.4, 2.3] };
-const crankView = { from: [1.8, 7.8, 9.0], at: [0, 7.0, 2.7] }, pumpView = { from: [1.6, 9.4, 9.6], at: [-0.1, 7.6, 2.7] };
+const batteryView = { from: [2.2, 15.454, 2.6], at: [5.7, 11.554, -1.2] };
+const springView = { from: [3.6, 10.054, 8.4], at: [2.0, 9.154, 2.3] }, hydraulicView = { from: [2.4, 8.654, 7.6], at: [1.4, 8.154, 2.3] }, stopView = { from: [2.6, 9.454, 6.8], at: [1.6, 8.754, 2.0] };
+const strutView = { from: [2.0, 9.554, 7.6], at: [1.2, 8.954, 2.3] }, springBoltView = { from: [3.0, 8.954, 6.8], at: [2.2, 8.654, 2.3] };
+const crankView = { from: [1.8, 8.054, 9.0], at: [0, 7.254, 2.7] }, pumpView = { from: [1.6, 9.654, 9.6], at: [-0.1, 7.854, 2.7] };
 const off = [[0, 0.04, 0.68], [0, 0.6, 3.2]], bolt = [[0, 0.02, 0.38], [0, 0.4, 2.2]];
 const toFront = [0, 0.054, 0.999];
 // clockwise as seen from the front, away from the belt
-const springArm = deg => ({ pivot: [2.25, 8.3, 2.0], axis: toFront, deg }), hydraulicArm = deg => ({ pivot: [2.05, 7.54, 2.0], axis: toFront, deg });
+const springArm = deg => ({ pivot: [2.25, 8.554, 2.0], axis: toFront, deg }), hydraulicArm = deg => ({ pivot: [2.05, 7.794, 2.0], axis: toFront, deg });
 const springOff = { parts: ['beltTensionerSpring'], ...springArm(-14) }, springHome = { parts: ['beltTensionerSpring'], ...springArm(0) };
 const clockwise = ['Direction', 'Clockwise, seen from the front'];
 const slowly = 'Hold the handle until the tensioner has stopped moving. Never let it snap back.';
@@ -27,6 +28,7 @@ const seated = { part: 'accessoryBelt', do: 'Look at every pulley. All ribs must
 export default {
   ...service,
   ...everyday,
+  ...causes,
   disconnectBattery: {
     name: 'Disconnect the battery', safety: ['cold', 'batterySpark'],
     steps: [

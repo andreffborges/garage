@@ -218,16 +218,28 @@ bulkhead = panel('bulkhead', recolor(cut(wall(-4.35, -4.18, 5.72, 12.6, -7.2, 7.
 greenhouse = shell(cab, 0, .4, paint)
 
 # ---- openings in the cab, then the glass
-GLASS_F = [(-7.6, 13.95), (-10.6, 16.6), (-12.2, 17.55), (-14.2, 17.95), (-16.1, 18), (-16.1, 13.95)]
-GLASS_R = [(-18.2, 14), (-18.2, 18), (-24.2, 17.95), (-25.3, 17.5), (-26, 14.6), (-25.4, 14)]
-TRIM = round_off([(-6.1, 13.6), (-9.9, 17), (-11.8, 17.95), (-14, 18.25), (-24.4, 18.2), (-25.8, 17.8), (-26.5, 14.4), (-25.6, 13.6)], .7)
+GLASS_F = [(-6.75, 13.95), (-8.05, 14.88), (-9.4, 15.75), (-10.7, 16.5), (-11.9, 17.05), (-13.1, 17.45), (-14.5, 17.7), (-16.1, 17.78), (-16.1, 13.95)]      # its front edge runs along the windshield, with the painted pillar between them
+GLASS_R = [(-18.2, 13.95), (-18.2, 17.78), (-24.2, 17.75), (-25.2, 17.35), (-26, 14.6), (-25.4, 13.95)]
+TRIM = round_off([(-6.2, 13.6), (-8, 15.06), (-9.33, 15.92), (-10.62, 16.67), (-11.85, 17.22), (-13.05, 17.62), (-14.5, 17.87), (-16.1, 17.95), (-24.25, 17.92), (-25.4, 17.45), (-26.2, 14.5), (-25.5, 13.6)], .5)      # a thin seal around the glass, and the pillar between the doors
 SCREEN = round_off([(-8.2, 14.42), (8.2, 14.42), (6.7, 18.3), (-6.7, 18.3)], .5)
 BACK = round_off([(-8.15, 14.4), (8.15, 14.4), (7.1, 17.95), (-7.1, 17.95)], .3)
-cut(greenhouse, prism(inset(SCREEN, .35), 'z', -16, 0))
+cut(greenhouse, prism(inset(SCREEN, .2), 'z', -16, 0))
 cut(greenhouse, prism(inset(BACK, .25), 'z', -31, -26))
 panel('windshield', sheet(cab, SCREEN, 'z', -16, 0, glass, .05, .1))
-panel('windshield_edge', cut(sheet(cab, SCREEN, 'z', -16, 0, black, .055, .02), prism(inset(SCREEN, .4), 'z', -16, 0)))
-panel('glass_rear', sheet(cab, BACK, 'z', -31, -26, privacy, .05, .1))
+panel('windshield_edge', cut(sheet(cab, SCREEN, 'z', -16, 0, black, .055, .02), prism(inset(SCREEN, .25), 'z', -16, 0)))
+# the rear window: a pane on each side, and between them one that slides behind them in its own channels, pulled by a cable from each side
+back = lambda outline, mat, g, t: sheet(cab, outline, 'z', -31, -26, mat, g, t)
+rect_at = lambda x0, x1, y0, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+WAY = rect_at(-2.05, 2.05, 14.98, 17.32)
+panel('glass_rear', cut(back(BACK, privacy, .05, .1), prism(WAY, 'z', -31, -26)))
+panel('rear_window_frame', cut(back(BACK, black, .055, .015), prism(inset(BACK, .3), 'z', -31, -26)), cut(back(rect_at(-2.2, 2.2, 14.72, 17.5), black, .06, .12), prism(WAY, 'z', -31, -26)))
+panel('rear_window_slider', back(rect_at(-2.16, 2.16, 14.84, 17.44), privacy, -.075, .05))
+panel('rear_window_channels', *[back(rect_at(-w, w, y0, y1), black, -.135, .05) for w, y0, y1 in ((7.2, 14.72, 14.98), (6.5, 17.34, 17.52))])
+blocks = [back(rect_at(min(s * 6.3, s * 6.62), max(s * 6.3, s * 6.62), 14.82, 15.0), black, -.19, .13) for s in (1, -1)]
+middle = [sum((V(*(b.matrix_world @ v.co)) for v in b.data.vertices), V(0, 0, 0)) / len(b.data.vertices) for b in blocks]
+panel('rear_window_screws', *[rod((p[0], 14.72, -p[1]), (p[0], 14.84, -p[1]), .05, steel, 12) for p in middle])
+panel('rear_window_cables', *blocks, *[back(rect_at(min(s * 2.1, s * 6.3), max(s * 2.1, s * 6.3), 14.9, 14.93), steel, -.2, .03) for s in (1, -1)],
+      *[back(ribbon([(s * 6.6, 14.91), (s * 7.0, 14.9), (s * 7.3, 14.76), (s * 7.4, 14.68)], .035), black, -.19, .06) for s in (1, -1)])
 
 
 def side_door(name, outline, window):
@@ -355,7 +367,7 @@ behind = [sheet(front_skin, [(-5.7, a), (5.7, a), (5.7, b), (-5.7, b)], 'z', 6, 
 panel('grille', *mesh(inset(mirror(OPEN), -.1), 7.9, 11.1, 5.9, -.3), *behind)
 panel('grille_letters', badge('RAM', front_skin, lambda u, v: (u * 1.6, 9.44 + UP + v), .885, .52, .135, 'z', 6, 12, chrome, .16, .42, .13))
 
-# lamps: a clear lens, behind it a bright plate with three openings: low beam outside, park and turn light above, high beam below
+# LED headlights: a clear lens, behind it a black plate with two cups, the low beam outside and the high beam inside, and under them a strip of small LEDs on a bright plate
 EYE_LOW = [(spot(6.08), 10.80), (spot(6.22), 10.24), (spot(6.39), 9.57), (spot(6.65), 8.92), (spot(7.24), 9.01), (spot(8.23), 9.15), (spot(9.05), 9.27), (spot(z=5.6), 9.3), (spot(z=5.2), 9.5), (spot(z=4.85), 9.88), (spot(z=4.6), 10.3), (spot(z=4.5), 10.6)]
 EYE_TOP = [(spot(6.08), 10.82), (spot(6.56), 10.86), (spot(7.59), 10.92), (spot(8.49), 10.93), (spot(8.95), 10.93), (spot(z=5.4), 10.87), (spot(z=4.8), 10.82), (spot(z=4.55), 10.73), (spot(z=4.5), 10.62)]
 eye = lambda d=0: (up([(s, y + d) for s, y in EYE_LOW]), up([(s, y - d) for s, y in EYE_TOP]))
@@ -371,12 +383,17 @@ low, high = eye(-.07)                                        # the opening in th
 for q in both(wrap([(s + .3 * (i < 4), y) for i, (s, y) in enumerate(low)], [(s + .3 * (i < 1), y) for i, (s, y) in enumerate(high)])):
     cut(body, q)
 bowl = cut(around(*eye_in(.03), black, -.05, 1.25), wrap(*eye_in(.1), black, -1.2, 1.5))
-plate = around(*eye_in(.1), lamp, -.3, .06)
-LOWBEAM = up([(7.26, 10.15), (7.72, 10.8), (8.86, 10.84), (8.98, 10.2), (8.8, 9.5), (7.8, 9.42)])
-PARK = up([(7.04, 10.72), (6.26, 10.67), (6.36, 10.28), (6.5, 10.14), (6.78, 10.12), (7.0, 10.3)])
-HIGH = up([(7.1, 9.98), (6.54, 9.98), (6.76, 9.14), (7.5, 9.22), (7.42, 9.6)])
-for q in (LOWBEAM, PARK, HIGH):
-    cut(plate, prism(round_off(q, .12), 'z', 3, 12, lamp))
+LOWBEAM = up([(7.24, 10.64), (8.84, 10.66), (8.96, 10.4), (8.8, 9.88), (8.5, 9.8), (7.5, 9.82)])
+HIGH = up([(6.38, 10.6), (7.12, 10.6), (7.32, 9.9), (6.66, 9.9)])
+STRIP_TOP = [(6.62, 9.72), (7.2, 9.71), (7.6, 9.62), (8.0, 9.55), (8.5, 9.56), (8.92, 9.7)]
+STRIP_LOW = [(9.0, 9.58), (8.7, 9.38), (8.3, 9.27), (7.9, 9.27), (7.5, 9.35), (7.2, 9.43), (6.7, 9.45)]
+STRIP = up(STRIP_TOP + STRIP_LOW)
+led = m.material('led', (.9, .92, .95), .1, .2)
+below = lambda: prism(up([(5.5, 9.75), *STRIP_TOP, (9.1, 9.76), (10.5, 9.8), (10.5, 7), (5.5, 7)]), 'z', 2, 13, lamp)
+plate, bright = cut(around(*eye_in(.1), black, -.3, .06), below()), cut(around(*eye_in(.1), lamp, -.3, .06), below(), 'INTERSECT')
+for q in (LOWBEAM, HIGH):
+    cut(plate, prism(round_off(q, .1), 'z', 3, 12, black))
+cut(bright, prism(round_off(STRIP, .05), 'z', 3, 12, lamp))
 
 
 def tray(outline, deep, mat):
@@ -404,10 +421,28 @@ def bulb(c, d, r, mat=lamp):
 
 deep_at = lambda x, y, g: (x, y + UP, float(nose_z(x)) + g)
 aim = V(.25, 0, .97)
-park = sheet(front_skin, up([(6.5, 10.42), (6.9, 10.42), (6.96, 10.52), (6.45, 10.52)]), 'z', 3, 12, lamp, -.45, .1)
+
+
+def cup(outline, deep, x0, x1, y0, y1):
+    """A cup of the headlight: ribbed on its floor, with the shelf at the top that holds the LEDs, which shine down and back into it."""
+    out = tray(outline, deep, lamp)
+    for y in np.arange(y0 + .06, y1 - .16, .09):              # the fine ribs across the reflector
+        row = [(x0 + .02, y), (x1 - .02, y), (x1 - .02, y + .03), (x0 + .02, y + .03)]
+        out.append(recolor(cut(sheet(front_skin, up(row), 'z', 3, 12, chrome, -.3 - deep, .03), prism(inset(outline, .03), 'z', 3, 12, chrome), 'INTERSECT'), chrome))
+    x = (x0 + x1) / 2
+    shelf = lambda lo, hi, wide, mat, front: box((x - wide, lo + UP, float(nose_z(x)) - deep - .3), (x + wide, hi + UP, float(nose_z(x)) + front), mat)
+    return out + [shelf(y1 - .12, y1 - .03, .24, black, -.42)], shelf(y1 - .15, y1 - .12, .13, led, -.46)
+
+
+(low_cup, low_led), (high_cup, high_led) = cup(LOWBEAM, .42, 7.3, 8.92, 9.82, 10.64), cup(HIGH, .36, 6.42, 7.3, 9.92, 10.6)
 panel('headlight_housing', recolor(bowl, black), twin=True)
-panel('headlight_reflector', recolor(plate, lamp), *tray(LOWBEAM, .5, lamp), *tray(PARK, .3, black), *tray(HIGH, .4, lamp), park,
-      dish(deep_at(8.2, 10.13, -.42), aim, .62, .42, chrome), bulb(deep_at(8.2, 10.13, -.42), aim, .15), dish(deep_at(7.05, 9.56, -.5), aim, .34, .3, chrome, 16), bulb(deep_at(7.05, 9.56, -.5), aim, .09), twin=True)
+panel('headlight_reflector', recolor(plate, black), recolor(bright, lamp), *low_cup, *high_cup, *tray(STRIP, .14, lamp), twin=True)
+panel('headlight_led_low', low_led, twin=True)
+panel('headlight_led_high', high_led, twin=True)
+line_of = lambda P, x: float(np.interp(x, *zip(*sorted(P))))
+guide = [(x, line_of(STRIP_LOW, x) + .035) for x in np.linspace(6.74, 8.9, 24)]
+panel('headlight_led_strip', sheet(front_skin, up(guide + [(x, y + .035) for x, y in guide[::-1]]), 'z', 3, 12, led, -.36, .06),
+      *[bulb(deep_at(x, (line_of(STRIP_TOP, x) + line_of(STRIP_LOW, x)) / 2 + .03, -.42), aim, .055, led) for x in np.linspace(6.82, 8.78, 11)], twin=True)
 panel('marker_light', around([(spot(9.12), 9.86 + UP), (spot(z=5.25), 9.9 + UP)], [(spot(9.12), 10.5 + UP), (spot(z=5.25), 10.5 + UP)], amber, -.2, .15), twin=True)
 panel('headlight', around(*eye_in(.02), lens, .01, .05), twin=True)
 
@@ -456,7 +491,7 @@ under = m.material('underbody', (.05, .05, .052), 0, .85)
 panel('body', underneath(body))
 panel('cab', greenhouse)
 # the cowl cover: a black grille from the hood up to the glass, with a wall down to the engine bay. The wiper drive is below it
-COWL = [(-8.45, 13.3), (-7.4, 13.6), (-5, 13.88), (0, 14.0), (5, 13.88), (7.4, 13.6), (8.45, 13.3), (8.3, 13.8), (7.95, 14.38), (-7.95, 14.38), (-8.3, 13.8)]
+COWL = [(-7.4, 13.6), (-5, 13.88), (0, 14.0), (5, 13.88), (7.4, 13.6), (8.05, 14.05), (7.95, 14.38), (-7.95, 14.38), (-8.05, 14.05)]
 PIVOTS = {'driver': (V(6.6, 13.62, -4.92), .78), 'passenger': (V(-1.0, 13.66, -4.92), 1.03)}      # the same as in underhood.py, and how far along its shaft the head sits
 unit = lambda v: V(*v) / np.linalg.norm(v)
 LEAN = unit((0, .66, .75))
@@ -683,9 +718,18 @@ def bed(k, y0, y1, end):
     return o
 
 
-# the liner follows the floor, the walls and the wheel housings. The tailgate has a piece of its own
-panel('bedliner', recolor(cut(bed(.005, 8.605, 13.88, BOX_END + .74), bed(.07, 8.67, 16, BOX_END - 1)), liner_black), *[box((x - .22, 8.62, BOX_END + .8), (x + .22, 8.77, -30.2), liner_black) for x in np.arange(-6, 6.1, 1)])
-panel('bedliner_tailgate', cut(prism(round_off([(-7.9, 8.8), (7.9, 8.8), (7.9, 13.7), (-7.9, 13.7)], .25), 'z', BOX_END + .61, BOX_END + .69, liner_black), prism(round_off([(-1.9, 11.9), (1.9, 11.9), (1.9, 13.3), (-1.9, 13.3)], .2), 'z', BOX_END + .665, BOX_END + .8, liner_black)))
+# a drop-in liner: a tray that lies loose in the box and ends under the rail, with ribs on its floor and walls. The tailgate has a panel of its own, held by screws
+tray_ = cut(bed(.06, 8.63, 13.86, BOX_END + .78), bed(.13, 8.71, 16, BOX_END - 1))
+ribs = [box((x - .2, 8.7, BOX_END + .84), (x + .2, 8.82, -30.3), liner_black) for x in np.arange(-6.3, 6.4, .7)]
+for s in (1, -1):                                             # the walls, not where the wheel housings are
+    for z in np.arange(BOX_END + 1.5, -30.6, .8):
+        if abs(z + BASE) > 6.1:
+            ribs.append(box((min(s * 8.2, s * 8.29), 8.75, z - .22), (max(s * 8.2, s * 8.29), 13.6, z + .22), liner_black))
+ribs += [box((x - .22, 8.75, -30.25), (x + .22, 13.6, -30.16), liner_black) for x in np.arange(-7.2, 7.3, .8)]
+panel('bedliner', recolor(tray_, liner_black), *ribs)
+gate = cut(prism(round_off([(-7.9, 8.8), (7.9, 8.8), (7.9, 13.7), (-7.9, 13.7)], .25), 'z', BOX_END + .61, BOX_END + .69, liner_black), prism(round_off([(-1.9, 11.9), (1.9, 11.9), (1.9, 13.3), (-1.9, 13.3)], .2), 'z', BOX_END + .5, BOX_END + .8, liner_black))
+panel('bedliner_tailgate', gate, *[box((x - .24, 9.1, BOX_END + .68), (x + .24, 11.6, BOX_END + .75), liner_black) for x in np.arange(-7.2, 7.3, .8)],
+      *[rod((x, y, BOX_END + .68), (x, y, BOX_END + .73), .09, steel, 14) for x in (-7.6, -2.6, 2.6, 7.6) for y in (8.95, 13.45)])
 rail = round_off([(BOX_END + .3, 13.9), (-29.6, 13.8), (-29.6, 14.12), (BOX_END + .3, 14.24)], .1)
 panel('box_rail_cap', prism(rail, 'x', 8.29, 9.25, black), twin=True)
 
@@ -700,21 +744,18 @@ for s in (1, -1):
 LAMP_BACK = inset(TAIL, .035)                                     # the grey housing stays inside the edge of the lens
 housing = [outside(sheet(lower, LAMP_BACK, 'x', 5, 12, black, -.42, .1), 8.44), outside(cut(sheet(lower, LAMP_BACK, 'x', 5, 12, black, -.1, .36), prism(inset(LAMP_BACK, .07), 'x', 5, 13)), 8.42)]
 grey = m.material('lamp_housing', (.34, .34, .35), 0, .6)
-LAMPS = (12.2, 11.15, 10.25)                                 # stop, turn and reverse light, each with its own bowl, socket and bulb
-for y in LAMPS:
-    housing.append(tube('tool', [(8.7, y, -48.02), (8.7, y, -47.75), (8.7, y, -47.56), (8.7, y, -47.5), (8.7, y, -47.42)], [.25, .25, .19, .13, .13], grey, ry=[.4, .38, .22, .13, .13], sides=22, bend=False))
-    housing += [box((8.48, y + s * .3 - .012, -47.98), (8.92, y + s * .3 + .012, -47.6), grey) for s in (-1, 1)]
-SOCKET = lambda y: [tube('tool', [(8.7, y, z) for z in (-47.46, -47.42, -47.41, -47.36, -47.35, -47.24, -47.22)], [.1, .1, .155, .155, .12, .12, .1], black, sides=18, bend=False)] + [box((8.7 + s * .12 - .02, y - .05, -47.41), (8.7 + s * .12 + .05 * s + .02, y + .05, -47.36), black) for s in (-1, 1)]
-loom = [tube('tool', [(8.66, y, -47.23), (8.62, y - .05, -47.1), (8.6, y - .3, -47.08), (8.62, 10.85, -47.12)], .035, black, sides=8) for y in LAMPS[:2]] + [tube('tool', [(8.66, 10.25, -47.23), (8.62, 10.32, -47.1), (8.6, 10.5, -47.08), (8.62, 10.6, -47.12)], .035, black, sides=8)]
-panel('taillight_housing', *housing, *[SOCKET(y) for y in LAMPS[1:]], loom, box((8.54, 10.58, -47.22), (8.7, 10.88, -47.04), black), twin=True)
-panel('taillight_socket', *SOCKET(LAMPS[0]), twin=True)
-panel('taillight_bulb', tube('tool', [(8.7, LAMPS[0], z) for z in (-47.46, -47.56, -47.6, -47.68, -47.78, -47.83)], [.045, .045, .07, .09, .075, .03], lens, sides=14, bend=False), twin=True)
+# LED: the back is closed and has one plug
+housing += [box((8.46, 9.95, -47.62), (8.94, 12.6, -47.42), grey), *[box((8.46, y - .02, -47.44), (8.94, y + .02, -47.36), grey) for y in (10.2, 10.45, 11.2, 11.5, 11.8, 12.1, 12.4)], box((8.54, 10.58, -47.44), (8.86, 10.98, -47.24), black)]
+panel('taillight_housing', *housing, twin=True)
+panel('taillight_connector', box((8.58, 10.64, -47.3), (8.82, 10.92, -47.02), black), tube('tool', [(8.7, 10.7, -47.04), (8.68, 10.6, -46.94), (8.66, 10.3, -46.9)], .05, black, sides=8), twin=True)
 panel('taillight_screws', *[[rod((8.05, y, -48.12), (8.45, y, -48.12), .03, steel, 10), rod((8.042, y, -48.12), (8.056, y, -48.12), .075, steel, 16)] for y in (12.2, 10.3)], twin=True)
-panel('taillight_covers', *[tube('tool', [(8.056, y, -48.12), (8.02, y, -48.12), (8.012, y, -48.12)], [.115, .115, .09], black, sides=18, bend=False) for y in (12.2, 10.3)], twin=True)
+panel('taillight_covers', *[tube('tool', [(8.056, y, -48.12), (8.02, y, -48.12), (8.012, y, -48.12)], [.115, .115, .09], black, sides=18, bend=False) for y in (12.45, 10.09)], twin=True)
 lamp = outside(sheet(lower, TAIL, 'x', 5, 12, red, .06, .2), 8.12)
 for w in WINDOWS + [inset(STOP, .05)]:
     cut(lamp, prism(w, 'x', 5, 12))
 panel('taillight', lamp, outside(sheet(lower, inset(STOP, .06), 'x', 5, 12, deep_red, .03, .1), 8.14), twin=True)
+glow = m.material('lens_glow', (.5, .012, .015), 0, .2)
+panel('taillight_led', outside(sheet(lower, ribbon([(E - .5, 12.56), (E + .62, 12.54), (E + .93, 12.05), (E + 1.02, 11.83), (E - .5, 11.83)], .09), 'x', 5, 12, glow, .045, .06), 8.16), twin=True)    # the line of light around it
 clear_ = []
 for i, w in enumerate(WINDOWS):
     top, low_ = max(y for _, y in w), min(y for _, y in w)
@@ -812,12 +853,15 @@ def tabs(outline, y0, y1, x0, x1):
     return out
 
 
-panel('bumper_front_inlet', *tabs(INTAKE, 5.6, 6.5, -5.4, 5.4), *tabs(ways(HOOK)[0], 4.3, 5.2, 4.2, 6.4), *tabs(ways(HOOK)[1], 4.3, 5.2, -6.4, -4.2))
+HOOK_AT = lambda s: box((min(s * 4.62, s * 6.02), 4.44, 5), (max(s * 4.62, s * 6.02), 4.9, 12), dark)       # the way of the tow hook
+panel('bumper_front_inlet', *tabs(INTAKE, 5.6, 6.5, -5.4, 5.4), *[recolor(cut(cut(bar(-.4, .08, black), prism(inset(w, -.05), 'z', 5, 12, black), 'INTERSECT'), HOOK_AT(1 if w[0][0] > 0 else -1)), black) for w in ways(HOOK)])
 well = cut(bar(-.75, .1, black), prism(inset(FOG, -.05), 'z', 6.3, 12, black), 'INTERSECT')
 sides = cut(cut(prism(inset(FOG, -.03), 'z', 6.2, 12, black), prism(inset(FOG, .06), 'z', 3, 13, black)), bar(.01, .85, black), 'INTERSECT')
 panel('fog_light_bezel', recolor(well, black), recolor(sides, black), twin=True)
-c, d = V(8.1, 5.7 + UP, 7.45), V(.12, 0, .99)
-panel('fog_light', tube('tool', [c - d * .1, c + d * .22, c + d * .24], [.36, .36, .33], black, sides=28, bend=False), dish(c + d * .3, d, .28, .16, chrome, 18), bulb(c + d * .26, d, .08), tube('tool', [c + d * .3, c + d * .34, c + d * .37], [.28, .26, .1], lens, sides=28, bend=False), twin=True)
+FOG_LENS = round_off(up([(9.12, 6.04), (8.74, 5.97), (7.72, 6.1), (7.38, 6.09), (7.24, 5.98), (7.22, 5.62), (7.32, 5.5), (9.02, 5.42), (9.12, 5.55)]), .1)
+FOG_STRIP = up([(8.86, 5.84), (7.56, 5.93), (7.52, 5.8), (8.88, 5.7)])
+panel('fog_light', recolor(cut(bar(-.62, .3, black), prism(FOG_LENS, 'z', 6.2, 12, black), 'INTERSECT'), black), recolor(cut(bar(-.31, .03, lens), prism(inset(FOG_LENS, .02), 'z', 6.2, 12, lens), 'INTERSECT'), lens), twin=True)
+panel('fog_light_led', recolor(cut(bar(-.325, .03, led), prism(FOG_STRIP, 'z', 6.2, 12, led), 'INTERSECT'), led), twin=True)
 
 
 def dam():

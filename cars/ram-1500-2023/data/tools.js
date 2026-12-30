@@ -35,4 +35,5 @@ export default {
   coolantTester: { name: 'Coolant tester (refractometer)' },
   treadGauge: { name: 'Tread depth gauge' },
   winchCrank: { name: 'Crank for the spare tire winch, from the truck’s tools' },
+  thermometer: { name: 'Thermometer with a thin probe' },
 };
