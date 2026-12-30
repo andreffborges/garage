@@ -7,7 +7,7 @@ const brakeView = { from: [16.5, 8.2, -7.5], at: [8.5, 4.8, -0.9] }, brakeInside
 const brakeViewRear = { from: [16.5, 7.8, -44.5], at: [8.5, 4.1, -38] }, brakeInsideRear = { from: [2.4, 6.4, -45.5], at: [7.9, 4.05, -38.4] };
 const coilView = { from: [10.5, 16.754, 6], at: [2.8, 9.354, -1.1] }, plugView = { from: [9, 14.754, 3.5], at: [2.2, 8.654, -1] }, braceView = { from: [9.5, 15.754, 4.5], at: [3, 10.254, -1] };
 const panView = { from: [6.5, -2.246, -17], at: [-0.5, 4.754, -11] }, transFill = { from: [-9.5, 2.454, -16], at: [-1.4, 5.254, -11.4] };
-const frontAxleView = { from: [2, 4.454, 8.5], at: [2.2, 4.054, 1.1] }, rearAxleView = { from: [-7.5, 2.054, -29], at: [-0.7, 4.054, -36.4] }, caseView = { from: [6.5, 2.454, -24.5], at: [1.8, 5.254, -17.1] };
+const frontAxleView = { from: [2, 4.454, 8.5], at: [2.2, 4.054, 1.1] }, rearAxleView = { from: [-7.5, 2.054, -29], at: [-0.7, 4.054, -36.4] }, caseView = { from: [6.5, 2.454, -24.5], at: [1.8, 5.254, -17.1] }, plateView = { from: [6.5, -5.5, -24], at: [1.9, 4, -15.8] };
 const reservoirView = { from: [10, 17.254, 3], at: [3.6, 12.254, -1.2] };
 
 const down = [[0, -0.4, 0], [0, -2.2, 0]], up = [[0, 0.4, 0], [0, 2.4, 0]], outward = [[0.4, 0, 0], [3.4, 0, 0]], inward = [[-0.4, 0, 0], [-1.6, 0, 0]];
@@ -101,7 +101,7 @@ const gearOil = (id, name, fill, drain, view, v) => {
     [id]: {
       name: `Change the ${name} ${word}`, safety: ['oilSkin', 'usedOil', ...(v.onWheels ? ['onItsWheels'] : ['wheels', 'stands'])], supplies: [v.supply],
       steps: [
-        { part: 'tireRear', do: `Park on level ground${v.onWheels ? ' or on a level drive-on lift' : ''}, shift to Park and set the parking brake.`, view: wheelViewRear },
+        { part: 'tireRear', do: `Park on level ground${v.onWheels ? ' or on a level drive-on lift' : ''}, shift to Park and set the parking brake.`, ...(v.first ? { specs: v.limits, stuck: [v.first] } : {}), view: wheelViewRear },
         blockRear,
         ...(v.onWheels
           ? [{ part: 'rearAxleHousing', do: 'Leave the truck standing on its wheels.', specs: [['Rear suspension', 'At its normal height']], stuck: ['On stands under the frame the axle hangs down, and the level reads wrong.'], view: railViewRear }]
@@ -109,12 +109,14 @@ const gearOil = (id, name, fill, drain, view, v) => {
             { part: 'frame', do: 'Lift the front by the frame and put a stand under the front end of each frame rail.', tools: ['truckJack', 'fourStands'], stuck: ['Always lift the front first. With the rear up, neither the blocks nor the parking brake hold the truck.', 'A vehicle lift does this too. If you can reach the plugs with the truck on its wheels, leave it on the ground.', noLift], view: railView },
             { part: 'frame', do: 'Lift the rear by the frame and put a stand under the rear end of each frame rail. All four stands must be at the same height.', tools: ['truckJack', 'fourStands'], stuck: ['The level is wrong if the truck leans.', 'Push against the truck. It must not move.'], view: railViewRear },
           ]),
+        ...(v.before || []),
         ...(v.pick ? [{ part: 'rearAxleCover', do: 'Find out the axle ratio and pick the oil for it.', specs: [...v.limits, ...v.pick], stuck: v.pickHelp, view }] : []),
-        { part: fill, do: 'Loosen the fill plug and take it out.', tools: [...plug, 'ratchet', 'glasses', 'gloves'], ...(v.limits && !v.pick ? { specs: v.limits } : {}), stuck: [...(v.first ? [v.first] : []), `Always open this one first. If it won’t come out, you can’t fill the ${word} back in.`, stuckPlug], view, motion: { kind: 'pull', out: v.out }, removes: [fill] },
+        { part: fill, do: 'Loosen the fill plug and take it out.', tools: [...plug, 'ratchet', 'glasses', 'gloves'], stuck: [`Always open this one first. If it won’t come out, you can’t fill the ${word} back in.`, stuckPlug], view, motion: { kind: 'pull', out: v.out }, removes: [fill] },
         { part: drain, do: `Take the drain plug out over the drain pan. Let the ${word} run until it only drips.`, tools: ['drainPan', ...plug, 'ratchet', 'glasses', 'gloves'], specs: [['Comes out', 'About ' + v.amount]], stuck: ['A gray film is normal. Metal chips are not: have it looked at.'], view, motion: { kind: 'pull', out: v.out }, removes: [drain] },
         { part: drain, do: 'Clean the drain plug and tighten it.', tools: [...plug, 'torqueFt', 'rags'], specs: [v.torque], view, motion: { kind: 'fit', out: v.out }, fits: [drain] },
         { part: fill, do: v.level, tools: ['fluidPump', ...(v.wire ? ['wireGauge'] : [])], specs: [['Amount', 'About ' + v.amount], ...v.oil], stuck: v.stuck, view },
         { part: fill, do: 'Clean the fill plug, screw it in and tighten it.', tools: [...plug, 'torqueFt', 'rags'], specs: [v.torque], stuck: [`Wipe off spilled ${word}, so that a leak is easy to see later.`], view, motion: { kind: 'fit', out: v.out }, fits: [fill] },
+        ...(v.after || []),
         ...(v.onWheels ? [] : [
           { part: 'frame', do: 'Lift the rear off its stands, take them away and lower it to the ground.', tools: ['truckJack'], stuck: ['Always lower the rear first, so that the parking brake holds again.'], view: railViewRear },
           blockRear,
@@ -293,5 +295,17 @@ export default {
   // ---- axles and transfer case
   ...gearOil('frontAxleOil', 'front axle', 'frontAxleFillPlug', 'frontAxleDrainPlug', frontAxleView, { amount: '1.2 qt (1.1 L)', supply: 'Gear oil, 1.2 qt (1.1 L), SAE 75W-85 synthetic, GL-5', oil: [['Oil', 'SAE 75W-85 synthetic, GL-5']], torque: ['Torque', '26 ft-lb (35 N·m)'], level: wire, wire: true, stuck: wireHelp, out: [[0, 0, 0.2], [0, 0, 1.8]] }),
   ...gearOil('rearAxleOil', 'rear axle', 'rearAxleFillPlug', 'rearAxleDrainPlug', rearAxleView, { amount: '2.2 qt (2.1 L)', supply: 'Gear oil, 2.2 qt (2.1 L), synthetic, for your axle ratio', oil: [], pick: [['Oil for 3.21 or 3.55', 'SAE 75W-90 synthetic, MS-A0160'], ['Oil for 3.92, not Max Tow', 'SAE 75W-140 synthetic, MS-8985'], ['Limited slip', 'Add 3.4 oz (100 ml) of MS-10111 additive']], torque: ['Torque', '52 ft-lb (70 N·m)'], onWheels: true, limits: [['Only for', 'The standard axle, not the one of the Max Tow package']], level: wire, wire: true, pickHelp: ['The ratio is on the tag of the axle or on the build sheet of the truck.', 'The axle of the Max Tow package takes other oil and another torque. Don’t use these steps for it.'], stuck: wireHelp, out: [[-0.35, 0, 0.2], [-1.6, 0, 0.8]] }),
-  ...gearOil('transferCaseOil', 'transfer case', 'transferCaseFillPlug', 'transferCaseDrainPlug', caseView, { amount: '1.4 qt (1.3 L)', word: 'fluid', plug: ['squareDrive?'], limits: [['Only for', 'Trucks without a 4WD AUTO setting']], first: 'Look at the 4x4 buttons on the dash first. If one says 4WD AUTO, don’t use these steps. That transfer case takes another fluid, Mobil Fluid LT, and more of it: 1.8 to 1.9 qt (1.7 to 1.8 L).', supply: 'Transfer case fluid, 1.4 qt (1.3 L), Shell Spirax S2 ATF A389 or equal (only for trucks without 4WD AUTO)', oil: [['Fluid', 'Shell Spirax S2 ATF A389 or equal']], torque: ['Torque', '14 ft-lb (19 N·m)', 'check'], level: 'Pump the new fluid in until it stands at the lower edge of the hole.', stuck: ['Wipe spilled fluid off the exhaust.'], out: behind }),
+  ...gearOil('transferCaseOil', 'transfer case', 'transferCaseFillPlug', 'transferCaseDrainPlug', caseView, {
+    amount: '1.8 qt (1.7 L)', word: 'fluid', plug: ['squareDrive?'], limits: [['Only for', 'Trucks with a 4WD AUTO setting']], supply: 'Transfer case fluid, 1.8 qt (1.7 L), Mobil Fluid LT (only for trucks with 4WD AUTO)', oil: [['Fluid', 'Mobil Fluid LT']], torque: ['Torque', '18 ft-lb (25 N·m)'],
+    first: 'Look at the 4x4 buttons on the dash first. If none says 4WD AUTO, don’t use these steps. That transfer case takes another fluid, Shell Spirax S2 ATF A389, less of it, 1.4 qt (1.3 L), and another torque.',
+    before: [
+      { part: 'transferCaseSkidPlateBolts', do: 'Take out the four bolts of the skid plate under the transfer case.', tools: ['sockets', 'ratchet', 'glasses'], stuck: ['Hold the plate up when you take out the last bolt.', 'If a second plate covers the transmission, take that one off first.', 'No plate on your truck? Skip this step and the next one.'], view: plateView, motion: { kind: 'pull', out: down }, removes: ['transferCaseSkidPlateBolts'] },
+      { part: 'transferCaseSkidPlate', do: 'Lower the skid plate and put it aside.', tools: ['workGloves'], view: plateView, motion: { kind: 'pull', out: [[0, -0.4, 0], [0, -4, 0]] }, removes: ['transferCaseSkidPlate'] },
+    ],
+    after: [
+      { part: 'transferCaseSkidPlate', do: 'Hold the skid plate up in its place.', tools: ['workGloves'], view: plateView, motion: { kind: 'fit', out: [[0, -0.4, 0], [0, -4, 0]] }, fits: ['transferCaseSkidPlate'] },
+      { part: 'transferCaseSkidPlateBolts', do: 'Fit the four bolts of the skid plate and tighten them.', tools: ['sockets', 'torqueFt'], specs: [['Torque', '41 ft-lb (55 N·m)']], view: plateView, motion: { kind: 'fit', out: down }, fits: ['transferCaseSkidPlateBolts'] },
+    ],
+    level: 'Pump the new fluid in until it stands at the lower edge of the hole.', stuck: ['Wipe spilled fluid off the exhaust.'], out: behind,
+  }),
 };
