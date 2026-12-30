@@ -20,7 +20,7 @@ Pick your car and a job, and the app walks you through every step on a 3D model 
 | 2013 Chevrolet Silverado 1500 LT Crew Cab | Body, wheels, engine bay and the oil change | [@TwistedTransistors](https://github.com/TwistedTransistors) |
 | 2004 Volvo XC70 D5 AWD | Body, wheels, engine bay and rear axle, no jobs yet | [@wkumik](https://github.com/wkumik) |
 | 1995 GMC Sonoma Extended Cab, 4.3L | Body from a scan, engine bay, underbody, 20 jobs and the wiring | [@RivasMario](https://github.com/RivasMario) |
-| 2023 Ram 1500 Big Horn Crew Cab 4x4, 5.7L HEMI eTorque | The whole truck inside and out, built from published sizes, 28 jobs | [@jesseshearin-code](https://github.com/jesseshearin-code) |
+| 2023 Ram 1500 Big Horn Crew Cab 4x4, 5.7L HEMI eTorque | The whole truck inside and out, built from published sizes, 35 jobs | [@vibe-coder-jesse](https://github.com/vibe-coder-jesse) |
 | 2014 Jeep Wrangler Unlimited, 3.6L | Body, wheels and 15 wiring circuits, built from published sizes, no jobs yet | [@TheBoatsy](https://github.com/TheBoatsy) |
 
 Have one of these, or any other car? [Add the job it needs next](#add-the-job-your-own-car-needs-next).

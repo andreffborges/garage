@@ -1,16 +1,18 @@
 // Jobs that start with finding the cause. Rules: docs/checks.md
 import { front } from './procedures.js';
+import causes from './causes/checks.js';
 
 const both = { part: 'accessoryBelt', with: ['waterPumpBelt'], view: front };
-const stop = { from: [2.6, 9.2, 6.8], at: [1.6, 8.5, 2.0] }, hydraulic = { from: [2.4, 8.4, 7.6], at: [1.4, 7.9, 2.3] }, spring = { from: [3.6, 9.8, 8.4], at: [2.0, 8.9, 2.3] };
+const stop = { from: [2.6, 9.454, 6.8], at: [1.6, 8.754, 2.0] }, hydraulic = { from: [2.4, 8.654, 7.6], at: [1.4, 8.154, 2.3] }, spring = { from: [3.6, 10.054, 8.4], at: [2.0, 9.154, 2.3] };
 const beltsOff = ['disconnectBattery', 'removePumpBelt', 'removeMainBelt'], beltsOn = ['checkPulleys', 'fitMainBelt', 'fitPumpBelt', 'connectBattery', 'checkBelts'];
 const quietNow = { ask: 'Is the noise gone?', no: 'wobble' };
 
 const springTest = { part: 'beltTensionerSpring', view: spring, do: 'Turn the spring tensioner slowly clockwise and let it back slowly.', tools: ['beltTool'],
   specs: [['Tool goes on', 'Bolt in the middle of its pulley']], stuck: ['Don’t turn the bolt in the lower, round end. It holds the tensioner.'],
-  motion: { kind: 'swing', pivot: [2.25, 8.3, 2.0], axis: [0, 0.054, 0.999], deg: -14 }, ask: 'How does it move?' };
+  motion: { kind: 'swing', pivot: [2.25, 8.554, 2.0], axis: [0, 0.054, 0.999], deg: -14 }, ask: 'How does it move?' };
 
 export default {
+  ...causes,
   beltNoise: {
     start: 'look', safety: ['cold', 'running', 'outside', 'batterySpark', 'power48', 'springBack', 'pumpBeltOnce'],
     steps: {
@@ -29,7 +31,7 @@ export default {
         stuck: ['Listen again at 1,500 rpm.', 'The motor generator hums under a heavy electric load. That is normal.'],
         ask: 'Which one is loudest?', answers: [['Hydraulic tensioner', 'hydraulicWorn'], ['Spring tensioner', 'springWorn'], ['A/C or water pump', 'drivenOn'], ['Can’t tell', 'ready']] },
       reach: { ...both, do: 'Stop the engine. See if the spray reaches the ribs of both belts from an arm’s length.', tools: ['waterSpray'], specs: [['Use', 'Plain water only']], ask: 'Does it?', answers: [['Yes', 'water'], ['No', 'beltAge']] },
-      water: { ...both, do: 'With the engine idling, mist water on the ribs of one belt, then on the other.', tools: ['waterSpray', 'glasses'],
+      water: { ...both, do: 'Let the engine idle. Mist water on the ribs of one belt, then the other.', tools: ['waterSpray', 'glasses'],
         stuck: ['Keep the water off the motor generator.'], ask: 'What does the water do?',
         answers: [['Main belt gets louder', 'beltAge'], ['Pump belt gets louder', 'pumpBeltAge'], ['Quiet for a moment', 'track'], ['No change', 'ready']] },
       track: { ...both, do: 'Watch the pulleys from the side while the engine idles.', tools: ['flashlight'], ask: 'Does one wobble?', answers: [['The big one on the crankshaft', 'crank'], ['Another one', 'ready'], ['None', 'grooves']] },
@@ -47,7 +49,7 @@ export default {
       pumpBeltOff: { run: 'removePumpBelt', to: 'mainBeltOff' },
       mainBeltOff: { run: 'removeMainBelt', to: 'hydraulicFree' },
       hydraulicFree: { part: 'beltTensionerHydraulic', with: ['beltTensionerStrut'], view: hydraulic, do: 'Turn the hydraulic tensioner slowly clockwise and let it back slowly.', tools: ['halfBar'],
-        specs: [['Drive', '1/2 in only'], ['Square hole', 'In the arm, just below its pulley']], motion: { kind: 'swing', pivot: [2.05, 7.54, 2.0], axis: [0, 0.054, 0.999], deg: -9 },
+        specs: [['Drive', '1/2 in only'], ['Square hole', 'In the arm, just below its pulley']], motion: { kind: 'swing', pivot: [2.05, 7.794, 2.0], axis: [0, 0.054, 0.999], deg: -9 },
         ask: 'How does it move?', answers: [['Smooth and firm, strut dry', 'spin'], ['Sticks, feels loose or leaks oil', 'hydraulicWorn']] },
       spin: { part: 'motorGenerator', with: ['acCompressor', 'waterPump', 'beltTensionerHydraulic', 'beltTensionerSpring'], view: front, do: 'Turn and rock every pulley by hand, but not the big one on the crankshaft.', tools: [],
         ask: 'Which one is rough, loose or noisy?', answers: [['Hydraulic tensioner', 'hydraulicWorn'], ['Spring tensioner', 'springWorn'], ['Another one', 'driven'], ['None of them', 'none']] },
@@ -69,14 +71,6 @@ export default {
       none: { name: 'Cause not found', part: 'accessoryBelt', advice: ['Put the belts back. Use a new water pump belt.', 'Then start the engine outside and watch both belts from the side for a minute. If one wanders or makes noise, stop the engine at once.', 'Write down what each check showed.', 'Have a shop listen for the noise. It may not come from the belts.'] },
     },
     undo: { disconnectBattery: 'connectBattery', removePumpBelt: 'fitPumpBelt', removeMainBelt: 'fitMainBelt' },
-  },
-  headlightBulbs: {
-    ask: 'Which light is dark?',
-    ends: {
-      low: { name: 'Low beam', part: 'headlightBulbLow', parts: ['headlightBulbLow'], why: 'You reach it through the wheel opening, so the wheel and the splash shield come off.', procedures: ['parkTruck', 'disconnectBattery', 'raiseFront', 'splashShieldOff', 'swapLowBeam', 'splashShieldOn', 'lowerFront', 'connectBattery', 'tryFrontLights'] },
-      high: { name: 'High beam', part: 'headlightBulbHigh', parts: ['headlightBulbHigh'], why: 'You reach it from the engine bay.', procedures: ['swapHighBeam', 'tryFrontLights'] },
-      turn: { name: 'Turn signal', part: 'turnSignalSocket', parts: ['turnSignalSocket'], why: 'You reach it from the engine bay.', procedures: ['swapTurnSignalBulb', 'tryFrontLights'] },
-    },
   },
   flatTire: {
     ask: 'Which tire is flat?',

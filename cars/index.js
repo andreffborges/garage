@@ -5,6 +5,6 @@ export default [
   { id: 'chevrolet-silverado-1500-2013', name: '2013 Chevrolet Silverado 1500 LT Crew Cab', at: 'cars/chevrolet-silverado-1500-2013/', by: ['TwistedTransistors'] },
   { id: 'volvo-xc70-2004', name: '2004 Volvo XC70', at: 'cars/volvo-xc70-2004/', by: ['wkumik'] },
   { id: 'gmc-sonoma-1995-ext', name: '1995 GMC Sonoma Extended Cab', at: 'cars/gmc-sonoma-1995-ext/', by: ['RivasMario'] },
-  { id: 'ram-1500-2023', name: '2023 Ram 1500 Big Horn Crew Cab 4x4', at: 'cars/ram-1500-2023/', by: ['jesseshearin-code'] },
+  { id: 'ram-1500-2023', name: '2023 Ram 1500 Big Horn Crew Cab 4x4', at: 'cars/ram-1500-2023/', by: ['vibe-coder-jesse'] },
   { id: 'jeep-wrangler-unlimited-2014', name: '2014 Jeep Wrangler Unlimited', at: 'cars/jeep-wrangler-unlimited-2014/', by: ['TheBoatsy'] },
 ];

@@ -95,6 +95,19 @@ short = strap[:7] + [(1.58, 5.12), (1.35, 5.2)]
 STRAPS = ((-23.9, short), (-28.2, strap))
 alone('fuel_tank_straps', [prism(ribbon(o, .05), 'z', z - .18, z + .18, frame_black) for z, o in STRAPS])
 alone('fuel_tank_strap_bolts', [bolt((4.22, 4.98, z), (0, -1, 0), .08, .3) for z, _ in STRAPS])
+# the skid plate below the tank: four ribs along the truck with slots in them, two arms up to the straps, a bracket to the rail at each end
+G = [(1.62, 2.86), (1.72, 2.72), (2.1, 2.72), (2.18, 2.8), (2.36, 2.8), (2.44, 2.72), (2.72, 2.72), (2.8, 2.8), (2.98, 2.8), (3.06, 2.72), (3.34, 2.72), (3.42, 2.8), (3.6, 2.8), (3.68, 2.72), (4.0, 2.72), (4.08, 2.84)]
+guard = prism(ribbon(G, .035), 'z', -33.7, -21.95, frame_black)
+for s, x0, x1 in ((1, 1.5, 2.2), (-1, 3.5, 4.2)):                 # its corners are cut off at an angle
+    cut(guard, prism([(x0 if s > 0 else x1, -33.8), (x1 if s > 0 else x0, -33.8), (x0 if s > 0 else x1, -33.2)], 'y', 2.5, 3))
+for x, zs in ((1.91, (-23.2, -26.2, -29.4, -32.4)), (2.58, (-22.9, -27.3, -32.0)), (3.2, (-23.4, -28.6, -32.5)), (3.84, (-23.0, -26.4, -29.6, -32.2))):
+    for z in zs:
+        cut(guard, prism(round_off([(x - .07, z - .42), (x + .07, z - .42), (x + .07, z + .42), (x - .07, z + .42)], .065), 'y', 2.5, 3))
+ARMS = ([(1.74, 2.76), (1.5, 2.84), (1.46, 3.0), (1.46, 4.1)], -23.9), ([(1.74, 2.76), (1.5, 2.84), (1.46, 3.0), (1.46, 3.5), (1.38, 3.58), (.85, 3.585)], -28.2)
+FEET = ([(3.98, 2.76), (4.4, 2.8), (4.62, 3.6), (4.72, 3.71), (5.2, 3.71)], -22.9), ([(3.9, 2.76), (4.12, 2.82), (4.16, 3.0), (4.16, 5.55), (4.22, 5.68), (4.6, 5.7)], -33.0)
+alone('fuel_tank_skid_plate', guard, [prism(ribbon(o, .04), 'z', z - .17, z + .17, frame_black) for o, z in ARMS + FEET])
+alone('fuel_tank_skid_plate_nuts', nut((1.44, 3.85, -23.9), (-1, 0, 0), .08), nut((1.08, 3.565, -28.2), (0, -1, 0), .08))
+alone('fuel_tank_skid_plate_bolts', bolt((4.98, 3.69, -22.9), (0, -1, 0), .08, .3), bolt((3.84, 2.7, -33.0), (0, -1, 0), .08, .12))
 top = PUMP + V(0, .03, 0)
 alone('fuel_pump_lock_ring', cut(rod(top, top + V(0, .06, 0), .74, steel, 48), rod(top - V(0, 1, 0), top + V(0, 1, 0), .56, steel, 48)), [brick(top + V(.65 * math.cos(q), .05, .65 * math.sin(q)), (0, 1, 0), (math.cos(q), 0, math.sin(q)), .12, .05, .06, steel) for q in np.radians(np.arange(0, 360, 45))])
 low = V(PUMP[0], 3.12, PUMP[2])

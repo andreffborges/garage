@@ -1,34 +1,34 @@
 // Everyday jobs: battery, jump-start, coolant, thermostat and hoses, brake fluid, wheels, lights, cabin air filter and wiper blades.
-const batteryView = { from: [2.2, 15.2, 2.6], at: [5.7, 11.3, -1.2] }, holdView = { from: [1.6, 13.4, 1.6], at: [5.5, 9.8, -0.6] }, trayView = { from: [3.2, 17, 2.4], at: [6.9, 9.8, -0.7] }, groundView = { from: [6.4, 14.2, 7.2], at: [3.1, 8.6, 1.9] };
-const reservoirView = { from: [10, 17, 3], at: [3.6, 12, -1.2] };
-const wheelView = { from: [22, 7, 7], at: [9.2, 4.1, 0] }, wheelViewRear = { from: [22, 7, -28], at: [9.2, 4.1, -36.7] }, sideView = { from: [82, 15, -18.4], at: [8, 7.5, -18.4] };
-const railView = { from: [15, 5.5, 17], at: [4.4, 4.6, 6.5] }, railViewRear = { from: [16, 5.5, -58], at: [4.4, 6, -44] };
+const batteryView = { from: [2.2, 15.454, 2.6], at: [5.7, 11.554, -1.2] }, holdView = { from: [1.6, 13.654, 1.6], at: [5.5, 10.054, -0.6] }, trayView = { from: [3.2, 17.254, 2.4], at: [6.9, 10.054, -0.7] }, groundView = { from: [6.4, 14.454, 7.2], at: [3.1, 8.854, 1.9] };
+const reservoirView = { from: [10, 17.254, 3], at: [3.6, 12.254, -1.2] };
+const wheelView = { from: [22, 7, 7], at: [9.2, 4.1, 0] }, wheelViewRear = { from: [22, 7, -28], at: [9.2, 4.1, -36.7] }, sideView = { from: [82, 15.254, -18.4], at: [8, 7.754, -18.4] };
+const railView = { from: [15, 5.754, 17], at: [4.4, 4.854, 6.5] }, railViewRear = { from: [16, 5.754, -58], at: [4.4, 6.254, -44] };
 const bleedFront = { from: [5.2, 2.5, -4.5], at: [8, 5, -1.2] }, bleedRear = { from: [4.7, 4, -42.2], at: [7.9, 4.05, -38.4] };
-const radiatorTop = { from: [-1.6, 16, 2.4], at: [-3.8, 11.4, 5] }, bottleView = { from: [-6.5, 17, 13], at: [-4.2, 10.8, 5.5] }, radiatorLow = { from: [6.5, 2.8, 2.1], at: [4.4, 6.6, 4.6] }, sealView = { from: [5.5, 1.2, 4], at: [0, 6.4, 5.5] }, beltView = { from: [6.2, 13, 5.4], at: [0.9, 9.5, 2.4] };
-const housingView = { from: [-3.3, 12, 4.4], at: [-1.4, 9.2, 2.2] }, housingBoltView = { from: [0.5, 10.6, 4.2], at: [-1.2, 9.1, 2.2] }, heaterHoseView = { from: [-5.3, 8.6, 2.9], at: [-1.4, 8.6, 2.2] };
-const upperHoseView = { from: [-2.2, 15.9, 5.1], at: [0.8, 9.8, 3.3] }, hoseEndView = { from: [-1.8, 13.8, 5.1], at: [-1.8, 9.5, 2.6] }, lowerHoseView = { from: [-5.4, 10.8, 3.8], at: [-2.9, 6.5, 3.4] };
-const boxView = { from: [-11.5, 18, 8], at: [-6.5, 10.8, 0.2] };
-const highView = { from: [6.2, 12.8, 4.1], at: [6.8, 9.7, 6.9] }, signalView = { from: [5.9, 11.6, 2.9], at: [5.9, 10.55, 6.75] }, lowView = { from: [7.4, 7.6, 0.6], at: [7.8, 10.2, 6.2] };
-const linerView = { from: [17, 6.5, -4.5], at: [7.8, 6.5, 0.4] }, fogView = { from: [12, 5.8, 6.5], at: [8.1, 5.8, 7.2] };
-const tailView = { from: [15, 13.5, -57], at: [8.9, 11.2, -47.4] }, tailBack = { from: [5.7, 12.7, -48.9], at: [8.75, 11.5, -52.6] }, screwView = { from: [4.2, 13.4, -53.5], at: [8.05, 11.3, -48.1] }, stopView = { from: [3.5, 21.5, -36.5], at: [0, 18.3, -27.9] };
-const gloveView = { from: [-2.6, 13.6, -17.5], at: [-4.8, 10.4, -8.2] }, filterView = { from: [-3.4, 11.8, -14], at: [-6.5, 10.8, -6] };
-const jackView = { from: [15, 13, -7], at: [5.5, 8.6, -14] }, jackPointView = { from: [13.5, 1.4, -10.5], at: [6.2, 2.9, -1.2] };
-const spareView = { from: [15, 7, -60], at: [1.5, 4.2, -43.5] }, crankView = { from: [2.5, 7.5, -57], at: [0, 6.2, -46] }, spareOutView = { from: [19, 12, -76], at: [0.5, 3, -52] };
-const wiperView = { from: [5, 21, 6], at: [0, 14.5, -4.6] }, raisedView = { from: [12, 19.5, 4.5], at: [4.6, 16.2, -3.6] }, hookView = { from: [7.6, 18.9, -0.6], at: [5.4, 17.3, -3.2] };
+const radiatorTop = { from: [-1.6, 16.254, 2.4], at: [-3.8, 11.654, 5] }, bottleView = { from: [-6.5, 17.254, 13], at: [-4.2, 11.054, 5.5] }, radiatorLow = { from: [6.5, 3.054, 2.1], at: [4.4, 6.854, 4.6] }, sealView = { from: [5.5, 1.454, 4], at: [0, 6.654, 5.5] }, beltView = { from: [6.2, 13.254, 5.4], at: [0.9, 9.754, 2.4] };
+const housingView = { from: [-3.3, 12.254, 4.4], at: [-1.4, 9.454, 2.2] }, housingBoltView = { from: [0.5, 10.854, 4.2], at: [-1.2, 9.354, 2.2] }, heaterHoseView = { from: [-5.3, 8.854, 2.9], at: [-1.4, 8.854, 2.2] };
+const upperHoseView = { from: [-2.2, 16.154, 5.1], at: [0.8, 10.054, 3.3] }, hoseEndView = { from: [-1.8, 14.054, 5.1], at: [-1.8, 9.754, 2.6] }, lowerHoseView = { from: [-5.4, 11.054, 3.8], at: [-2.9, 6.754, 3.4] };
+const boxView = { from: [-11.5, 18.254, 8], at: [-6.5, 11.054, 0.2] };
+const grilleTop = { from: [0, 20.254, 17], at: [0, 11.254, 6.6] }, grilleView = { from: [15, 14.254, 30], at: [0, 9.254, 8] }, grilleSide = { from: [11, 9.754, 19], at: [5.4, 8.454, 7.5] }, trimView = { from: [21, 9.254, 15], at: [8.2, 8.454, 5.6] }, sideBolt = { from: [6.3, 12.254, 1.4], at: [8.6, 9.854, 4.8] }, headlightView = { from: [10.5, 16.754, 17], at: [7.4, 10.554, 6.4] };
+const linerView = { from: [17, 6.754, -4.5], at: [7.8, 6.754, 0.4] }, fogView = { from: [6.6, 7.854, 1.6], at: [8.1, 6.154, 6.8] }, fogBench = { from: [5.6, 7.854, 0.4], at: [8, 6.154, 4.6] };
+const tailView = { from: [15, 13.754, -57], at: [8.9, 11.454, -47.4] }, tailBack = { from: [5.7, 12.954, -48.9], at: [8.75, 11.754, -52.6] }, screwView = { from: [4.2, 13.654, -53.5], at: [8.05, 11.554, -48.1] }, stopView = { from: [3.5, 21.754, -36.5], at: [0, 18.554, -27.9] };
+const gloveView = { from: [-2.6, 13.854, -17.5], at: [-4.8, 10.654, -8.2] }, filterView = { from: [-3.4, 12.054, -14], at: [-6.5, 11.054, -6] };
+const jackView = { from: [15, 13.254, -7], at: [5.5, 8.854, -14] }, jackPointView = { from: [13.5, 1.654, -10.5], at: [6.2, 3.154, -1.2] };
+const spareView = { from: [15, 7.254, -60], at: [1.5, 4.454, -43.5] }, crankView = { from: [2.5, 7.754, -57], at: [0, 6.454, -46] }, spareOutView = { from: [19, 12.254, -76], at: [0.5, 3.254, -52] };
+const wiperView = { from: [5, 21.254, 6], at: [0, 14.754, -4.6] }, raisedView = { from: [12, 19.754, 4.5], at: [4.6, 16.454, -3.6] }, hookView = { from: [7.6, 19.154, -0.6], at: [5.4, 17.554, -3.2] };
 // the driver's wiper stands up from the glass; the cover of its blade can be open or shut
-const hingeOfArm = { pivot: [5.883, 14.353, -4.552], axis: [0.03, 0.502, -0.864] };
+const hingeOfArm = { pivot: [5.883, 14.607, -4.552], axis: [0.03, 0.502, -0.864] };
 const wiperUp = { parts: ['wiperArm', 'wiperBlade', 'wiperBladeCover'], ...hingeOfArm, deg: 75 }, wiperDown = { ...wiperUp, deg: 0 };
-const coverSwing = { kind: 'swing', pivot: [5.243, 17.857, -3.281], axis: [0.03, 0.502, -0.864] };
+const coverSwing = { kind: 'swing', pivot: [5.243, 18.111, -3.281], axis: [0.03, 0.502, -0.864] };
 const bladeOff = [[0.08, -0.25, -0.14], [0.6, -1.95, -1.1]];
 
-const up = [[0, 0.4, 0], [0, 2.4, 0]], down = [[0, -0.4, 0], [0, -2.2, 0]], outward = [[0.4, 0, 0], [3.4, 0, 0]], rearward = [[0, 0, -0.4], [0, 0, -2]], hoseOff = [[0, 0.3, 0], [0, 2, 0.8]];
+const up = [[0, 0.4, 0], [0, 2.4, 0]], down = [[0, -0.4, 0], [0, -2.2, 0]], outward = [[0.4, 0, 0], [3.4, 0, 0]], rearward = [[0, 0, -0.4], [0, 0, -2]], forward = [[0, 0, 0.5], [0, 0, 5]], grilleOut = [[0, 0, 0.3], [0, 0, 5]], boltBack = [[-0.1, 0, -0.1], [-0.6, 0, -0.63]], hoseOff = [[0, 0.3, 0], [0, 2, 0.8]];
 const wheelsOfSide = ['lugNutsFront', 'wheelFront', 'tireFront', 'wheelCapFront', 'lugNutsRear', 'wheelRear', 'tireRear', 'wheelCapRear'];
-const tailgateView = { from: [16, 17, -66], at: [2, 9.5, -49] };
-const lamp = ['taillight', 'taillightSocket', 'taillightBulb'], lampOut = { parts: lamp, move: [0, 0, -5] }, lampHome = { parts: lamp, move: [0, 0, 0] };
+const tailgateView = { from: [16, 17.254, -66], at: [2, 9.754, -49] };
+const fog = ['fogLight', 'fogLightBody', 'fogLightScrews'], fogOut = { parts: fog, move: [0, 0, -2.4] }, fogHome = { parts: fog, move: [0, 0, 0] };
+const lamp = ['taillight'], lampOut = { parts: lamp, move: [0, 0, -5] }, lampHome = { parts: lamp, move: [0, 0, 0] };
 const inward = [[-0.15, 0, 0], [-1.6, 0, 0]];
 const star = ['Order', 'In a star, crossing over each time'], snug = ['Torque', 'No value given. Snug, by hand'];
 const noLift = 'Never lift under the engine, the transmission, the transfer case, the fuel tank, a driveshaft, the steering, the sill or a front suspension arm.';
-const noTouch = 'Don’t touch the glass of the new bulb. Finger grease makes it burn out early. Wipe it with a clean, dry cloth if you did.';
 const coolantMix = ['Mix', 'Half antifreeze, half distilled water'], coolantType = ['Coolant', 'OAT antifreeze that meets MS.90032'], coldLine = ['Level', 'At COLD MINIMUM with a cold engine'];
 const mix = 'Never mix it with the older HOAT antifreeze. The color doesn’t tell you which one it is.';
 const parked = { part: 'tireRear', do: 'Park on level ground, shift to Park, set the parking brake and turn the ignition off.', view: wheelViewRear };
@@ -143,9 +143,9 @@ export default {
   radiatorHosesOff: {
     name: 'Take both radiator hoses off', safety: ['cold', 'coolantPoison'],
     steps: [
-      { part: 'closeoutPanel', do: 'Pull the push pins and take off the panel over the radiator.', tools: ['trimTool'], view: { from: [0, 20, 17], at: [0, 11, 6.6] }, motion: { kind: 'pull', out: up }, removes: ['closeoutPanel'] },
+      { part: 'closeoutPanel', do: 'Pull the push pins and take off the panel over the radiator.', tools: ['trimTool'], view: { from: [0, 20.254, 17], at: [0, 11.254, 6.6] }, motion: { kind: 'pull', out: up }, removes: ['closeoutPanel'] },
       { part: 'radiatorHoseUpper', do: 'Slide both clamps back and pull the upper hose off the radiator and the thermostat housing.', tools: ['clampPliers', 'rags', 'glasses'], stuck: ['Twist the hose to free it. If it stays stuck, cut it lengthwise at the end. Don’t pry: the neck of the radiator is plastic.'], view: upperHoseView, motion: { kind: 'pull', out: hoseOff }, removes: ['radiatorHoseUpper'] },
-      { part: 'airIntakeTube', with: ['airIntakeClamps'], do: 'Unplug the air temperature sensor and pull the small hose off the intake tube. Loosen both clamps and take the tube off.', tools: ['sockets', 'ratchet'], stuck: ['Lay a clean rag over the throttle body, so that nothing falls in.'], view: { from: [-6, 19, 9], at: [-2.4, 11.8, 0.7] }, motion: { kind: 'pull', out: [[0, 0.26, 0.15], [0, 2.4, 0.6]] }, removes: ['airIntakeTube', 'airIntakeClamps'] },
+      { part: 'airIntakeTube', with: ['airIntakeClamps'], do: 'Unplug the air temperature sensor and pull the small hose off the intake tube. Loosen both clamps and take the tube off.', tools: ['sockets', 'ratchet'], stuck: ['Lay a clean rag over the throttle body, so that nothing falls in.'], view: { from: [-6, 19.254, 9], at: [-2.4, 12.054, 0.7] }, motion: { kind: 'pull', out: [[0, 0.26, 0.15], [0, 2.4, 0.6]] }, removes: ['airIntakeTube', 'airIntakeClamps'] },
       { part: 'airBox', with: ['airBoxLid', 'airBoxLidBolts', 'airFilter'], do: 'Pull the air box straight up, out of its rubber mounts.', tools: [], stuck: ['It makes room for the lower hose.'], view: boxView, motion: { kind: 'pull', out: [[-0.11, 0.26, -0.11], [-0.4, 2.4, -0.4]] }, removes: ['airBox', 'airBoxLid', 'airBoxLidBolts', 'airFilter'] },
       { part: 'radiatorHoseLower', do: 'Slide the clamps back and pull the lower hose off the radiator and the water pump.', tools: ['clampPliers', 'coolantPan', 'rags', 'glasses'], stuck: ['More coolant runs out here. Keep the pan under it.', 'Two smaller hoses join this one. Mark them and take them off too.'], view: lowerHoseView, motion: { kind: 'pull', out: [[-0.2, 0.2, 0.2], [-1.4, 1.6, 0.6]] }, removes: ['radiatorHoseLower'] },
     ],
@@ -156,10 +156,10 @@ export default {
       { part: 'thermostatHousing', do: 'Wipe the necks at the radiator, the thermostat housing and the water pump clean.', tools: ['rags'], view: housingView },
       { part: 'radiatorHoseLower', do: 'Push the lower hose all the way on at both ends, connect the two smaller hoses and set the clamps.', tools: ['clampPliers'], stuck: ['A little water makes the hose slide. Don’t use oil or grease.', 'The hose must not twist or rub against a belt.'], view: lowerHoseView, motion: { kind: 'fit', out: [[-0.2, 0.2, 0.2], [-1.4, 1.6, 0.6]] }, fits: ['radiatorHoseLower'] },
       { part: 'airBox', with: ['airBoxLid', 'airBoxLidBolts', 'airFilter'], do: 'Set the air box on its rubber mounts, line it up with the inlet duct and push it down.', tools: [], view: boxView, motion: { kind: 'fit', out: [[-0.11, 0.26, -0.11], [-0.4, 2.4, -0.4]] }, fits: ['airBox', 'airBoxLid', 'airBoxLidBolts', 'airFilter'] },
-      { part: 'airIntakeTube', with: ['airIntakeClamps'], do: 'Take the rag away. Push the intake tube on at both ends and tighten its clamps.', tools: ['sockets', 'torqueIn'], specs: [['Torque', '35 in-lb (4 N·m)']], stuck: ['A loose tube lets dust into the engine.'], view: { from: [-6, 19, 9], at: [-2.4, 11.8, 0.7] }, motion: { kind: 'fit', out: [[0, 0.26, 0.15], [0, 2.4, 0.6]] }, fits: ['airIntakeTube', 'airIntakeClamps'] },
-      { part: 'airIntakeTube', do: 'Connect the small hose and plug the air temperature sensor in.', tools: [], view: { from: [-6, 19, 9], at: [-2.4, 11.8, 0.7] } },
+      { part: 'airIntakeTube', with: ['airIntakeClamps'], do: 'Take the rag away. Push the intake tube on at both ends and tighten its clamps.', tools: ['sockets', 'torqueIn'], specs: [['Torque', '35 in-lb (4 N·m)']], stuck: ['A loose tube lets dust into the engine.'], view: { from: [-6, 19.254, 9], at: [-2.4, 12.054, 0.7] }, motion: { kind: 'fit', out: [[0, 0.26, 0.15], [0, 2.4, 0.6]] }, fits: ['airIntakeTube', 'airIntakeClamps'] },
+      { part: 'airIntakeTube', do: 'Connect the small hose and plug the air temperature sensor in.', tools: [], view: { from: [-6, 19.254, 9], at: [-2.4, 12.054, 0.7] } },
       { part: 'radiatorHoseUpper', do: 'Push the upper hose all the way on at both ends and set the clamps behind the beads.', tools: ['clampPliers'], view: upperHoseView, motion: { kind: 'fit', out: hoseOff }, fits: ['radiatorHoseUpper'] },
-      { part: 'closeoutPanel', do: 'Lay the panel over the radiator and press the push pins in.', tools: [], view: { from: [0, 20, 17], at: [0, 11, 6.6] }, motion: { kind: 'fit', out: up }, fits: ['closeoutPanel'] },
+      { part: 'closeoutPanel', do: 'Lay the panel over the radiator and press the push pins in.', tools: [], view: { from: [0, 20.254, 17], at: [0, 11.254, 6.6] }, motion: { kind: 'fit', out: up }, fits: ['closeoutPanel'] },
     ],
   },
   // ---- all four wheels off the ground
@@ -237,7 +237,7 @@ export default {
       { part: 'spareTireCrankTube', with: ['spareTireWinch'], do: 'Slide the cover of the winch hole up. Put the crank through the hole between the tailgate and the bumper and push it into the winch.', tools: ['winchCrank'], stuck: ['The crank is with the jack, under the front passenger seat.'], view: crankView, seeThrough: ['trailerHitch', 'frame'] },
       { part: 'spareTire', with: ['spareWheel', 'spareTireWinchCable'], do: 'Turn the crank counterclockwise until the spare lies on the ground and the cable is slack.', tools: ['winchCrank'], stuck: ['If the winch turns but the tire doesn’t come down, the cable is stuck. Never crawl under the tire to free it.'], view: spareView, pose: { parts: ['spareTire', 'spareWheel', 'spareTireWinchCable'], move: [0, -2.34, 0] } },
       { part: 'spareTire', with: ['spareWheel'], do: 'Pull the spare out. Lift it with one hand, tilt the retainer at the end of the cable and pull it through the middle of the wheel.', tools: ['workGloves'], view: spareOutView, pose: [{ parts: ['spareTire', 'spareWheel'], move: [0, -2.34, -13] }, { parts: ['spareTireWinchCable'], move: [0, 0, 0] }] },
-      { part: 'spareTire', with: ['spareWheel'], do: 'Check the pressure of the spare before you fit it.', tools: ['tireGauge'], specs: [['Pressure', 'Label in the driver’s door opening']], stuck: ['A spare that nobody has looked at for years is often low.'], view: { from: [9, 9, -67], at: [0, 1.4, -57] }, removes: ['spareTire', 'spareWheel'] },
+      { part: 'spareTire', with: ['spareWheel'], do: 'Check the pressure of the spare before you fit it.', tools: ['tireGauge'], specs: [['Pressure', 'Label in the driver’s door opening']], stuck: ['A spare that nobody has looked at for years is often low.'], view: { from: [9, 9.254, -67], at: [0, 1.654, -57] }, removes: ['spareTire', 'spareWheel'] },
     ],
   },
   stowFlat: {
@@ -264,80 +264,114 @@ export default {
       { part: 'splashShieldFront', do: 'Start all screws by hand and press the push pins in. Then tighten the screws and put the small flap back on.', tools: ['sockets', 'ratchet'], specs: [snug], stuck: ['Turn the wheel from side to side after it is back on. The tire must not touch the shield.'], view: linerView },
     ],
   },
-  swapHighBeam: {
-    name: 'Replace the high beam bulb', safety: ['bulbHot'], supplies: ['High beam bulb, 9005LL'],
+  // ---- headlight: the grille comes off first
+  frontTrimOff: {
+    name: 'Free the trim around the grille',
     steps: [
-      { part: 'headlightCapHigh', do: 'Turn the lights and the ignition off and open the hood. Twist the inner cap at the back of the headlight counterclockwise and take it off.', tools: [], specs: [['Cap', 'The inner one, toward the middle of the truck']], view: highView, motion: { kind: 'pull', out: rearward }, removes: ['headlightCapHigh'] },
-      { part: 'headlightBulbHigh', do: 'Unplug the bulb.', tools: [], stuck: ['Press the tab first. Pull on the plug, not on the wires.'], view: highView, seeThrough: ['headlightCapHigh', 'headlight'] },
-      { part: 'headlightBulbHigh', do: 'Twist the bulb counterclockwise and pull it out.', tools: [], specs: [['Bulb type', '9005LL']], stuck: ['The number is on its base too.'], view: highView, seeThrough: ['headlightCapHigh', 'headlight'], motion: { kind: 'pull', out: [[0, 0, -0.1], [0, 0, -2]] }, removes: ['headlightBulbHigh'] },
-      { part: 'headlightBulbHigh', do: 'Put the new bulb in and twist it clockwise until it locks.', tools: ['gloves'], stuck: [noTouch], view: highView, seeThrough: ['headlightCapHigh', 'headlight'], motion: { kind: 'fit', out: [[0, 0, -0.1], [0, 0, -2]] }, fits: ['headlightBulbHigh'] },
-      { part: 'headlightCapHigh', do: 'Plug the bulb in. Put the cap on and twist it clockwise until it stops.', tools: [], stuck: ['A loose cap lets water in, and the headlight fogs up.'], view: highView, motion: { kind: 'fit', out: rearward }, fits: ['headlightCapHigh'] },
+      { part: 'closeoutPanel', do: 'Open the hood. Pull the 12 push pins and take off the panel over the radiator.', tools: ['trimTool'], specs: [['Push pins', '12']], view: grilleTop, motion: { kind: 'pull', out: up }, removes: ['closeoutPanel'] },
+      { part: 'grille', do: 'Remove the 12 bolts and two push pins along the trim over the grille. The trim can stay on the grille.', tools: ['sockets', 'ratchet', 'trimTool'], specs: [['Bolts', '12']], view: grilleTop },
+      { part: 'splashShieldFront', do: 'In both front wheel openings, remove six screws and two push pins and fold the front of the splash shield aside.', tools: ['sockets', 'ratchet', 'trimTool'], specs: [['Each side', '6 screws, 2 push pins']], stuck: ['Turn the front wheels to one side for more room.'], view: linerView },
+      { do: 'On both sides, remove the bolts that hold the trim below the headlight to the fender. You reach them from the wheel opening.', tools: ['sockets', 'ratchet', 'flashlight'], stuck: ['If the wheel openings have flares, free the front half of each first. Squeeze its clips together from behind with an 8 mm socket.'], area: 'car', view: trimView },
+      { do: 'Free the trim below each headlight. Release its tabs at the fender, then work from the top toward the grille.', tools: ['trimTool'], stuck: ['Rock it while you pull. The clips break if you force them.'], area: 'car', view: trimView },
     ],
   },
-  swapLowBeam: {
-    name: 'Replace the low beam bulb', safety: ['bulbHot'], supplies: ['Low beam bulb, H11LL'],
+  grilleOff: {
+    name: 'Take the grille off',
     steps: [
-      { part: 'headlightCapLow', do: 'Through the wheel opening, twist the outer cap at the back of the headlight counterclockwise and take it off.', tools: ['flashlight'], specs: [['Cap', 'The outer one, toward the fender']], view: lowView, motion: { kind: 'pull', out: rearward }, removes: ['headlightCapLow'] },
-      { part: 'headlightBulbLow', do: 'Unplug the bulb.', tools: [], stuck: ['Press the tab first. Pull on the plug, not on the wires.'], view: lowView, seeThrough: ['headlightCapLow', 'headlight'] },
-      { part: 'headlightBulbLow', do: 'Twist the bulb counterclockwise and pull it out.', tools: [], specs: [['Bulb type', 'H11LL']], stuck: ['The number is on its base too.'], view: lowView, seeThrough: ['headlightCapLow', 'headlight'], motion: { kind: 'pull', out: [[0, 0, -0.14], [0, 0, -2]] }, removes: ['headlightBulbLow'] },
-      { part: 'headlightBulbLow', do: 'Put the new bulb in and twist it clockwise until it locks.', tools: ['gloves'], stuck: [noTouch], view: lowView, seeThrough: ['headlightCapLow', 'headlight'], motion: { kind: 'fit', out: [[0, 0, -0.14], [0, 0, -2]] }, fits: ['headlightBulbLow'] },
-      { part: 'headlightCapLow', do: 'Plug the bulb in. Put the cap on and twist it clockwise until it stops.', tools: [], stuck: ['A loose cap lets water in, and the headlight fogs up.'], view: lowView, motion: { kind: 'fit', out: rearward }, fits: ['headlightCapLow'] },
+      { part: 'grille', do: 'Remove the three lower bolts at each side of the grille.', tools: ['sockets', 'ratchet'], specs: [['Each side', '3 bolts']], view: grilleSide },
+      { part: 'grille', do: 'Remove the four upper bolts. If a camera sits in the grille, unplug it.', tools: ['sockets', 'ratchet'], specs: [['Upper bolts', '4']], view: grilleTop },
+      { part: 'grille', do: 'Pull the grille straight forward and lay it on a towel.', tools: ['helper'], stuck: ['If strips of the grille run along the headlights, unclip them first.'], view: grilleView, motion: { kind: 'pull', out: grilleOut }, removes: ['grille'] },
     ],
   },
-  swapTurnSignalBulb: {
-    name: 'Replace the turn signal bulb', safety: ['bulbHot'], supplies: ['Turn signal bulb, the same type as the old one'],
+  swapHeadlight: {
+    name: 'Replace the headlight', supplies: ['Headlight, LED, for the same side'],
     steps: [
-      { part: 'turnSignalSocket', do: 'Turn the lights and the ignition off and open the hood. Twist the bulb at the inner end of the headlight counterclockwise and pull it out.', tools: [], view: signalView, motion: { kind: 'pull', out: rearward }, removes: ['turnSignalSocket'] },
-      { part: 'turnSignalSocket', do: 'Put the new bulb in and twist it clockwise until it locks.', tools: ['gloves'], stuck: [noTouch], view: signalView, motion: { kind: 'fit', out: rearward }, fits: ['turnSignalSocket'] },
+      { part: 'headlightBolts', do: 'Remove the two bolts on top of the headlight.', tools: ['sockets', 'ratchet'], specs: [['Bolts', '2']], view: headlightView, motion: { kind: 'pull', out: up }, removes: ['headlightBolts'] },
+      { part: 'headlightSideBolt', do: 'Remove the bolt at the outer end of the headlight.', tools: ['sockets', 'ratchet', 'extension', 'flashlight'], view: sideBolt, motion: { kind: 'pull', out: boltBack }, removes: ['headlightSideBolt'] },
+      { part: 'headlight', with: ['markerLight'], do: 'Pull the headlight forward a little and hold it. Disconnect every plug at its back, then take it out.', tools: [], stuck: ['Press the tab first. Pull on the plug, not on the wires.'], view: headlightView, motion: { kind: 'pull', out: forward }, removes: ['headlight', 'markerLight'] },
+      { part: 'headlight', with: ['markerLight'], do: 'Connect every plug to the new headlight and set it into its place.', tools: [], stuck: ['Push each plug in until it clicks.'], view: headlightView, motion: { kind: 'fit', out: forward }, fits: ['headlight', 'markerLight'] },
+      { part: 'headlightBolts', do: 'Start the two upper bolts by hand.', tools: [], view: headlightView, motion: { kind: 'fit', out: up }, fits: ['headlightBolts'] },
+      { part: 'headlightSideBolt', do: 'Put the bolt in at the outer end. Then tighten all three.', tools: ['sockets', 'ratchet', 'extension'], specs: [snug], view: sideBolt, motion: { kind: 'fit', out: boltBack }, fits: ['headlightSideBolt'] },
     ],
   },
-  swapFogLightBulb: {
-    name: 'Replace the fog light bulb', safety: ['bulbHot'], supplies: ['Fog light bulb, the same type as the old one'],
+  grilleOn: {
+    name: 'Fit the grille',
     steps: [
-      { part: 'fogLight', do: 'Remove the fasteners of the small panels behind the bumper and take the panels off.', tools: ['sockets', 'ratchet', 'trimTool', 'flashlight'], stuck: ['If the fog light has only a plug at the back and no bulb, it is an LED light. Then the whole light is replaced.'], view: fogView },
-      { part: 'fogLightBulb', do: 'Unplug the bulb, twist its socket counterclockwise and pull it out of the back of the fog light.', tools: [], view: fogView, motion: { kind: 'pull', out: [[0, 0, -0.1], [0, 0, -2]] }, removes: ['fogLightBulb'] },
-      { part: 'fogLightBulb', do: 'Pull the old bulb out of the socket and push the new one in.', tools: ['gloves'], specs: [['Bulb type', 'Printed on its base']], stuck: [noTouch, 'If the bulb and the socket are one piece, replace both.'], view: fogView },
-      { part: 'fogLightBulb', do: 'Put the socket into the fog light, twist it clockwise until it locks and plug it in.', tools: [], view: fogView, motion: { kind: 'fit', out: [[0, 0, -0.1], [0, 0, -2]] }, fits: ['fogLightBulb'] },
+      { part: 'grille', do: 'Set the grille onto the crossmember over the radiator and push it all the way in. Plug the camera in if there is one.', tools: ['helper'], view: grilleView, motion: { kind: 'fit', out: grilleOut }, fits: ['grille'] },
+      { part: 'grille', do: 'Tighten the four upper bolts, then the three lower ones at each side.', tools: ['sockets', 'torqueIn'], specs: [['Torque', '44 in-lb (5 N·m)']], stuck: ['If the grille has strips along the headlights, clip them in.'], view: grilleTop },
+    ],
+  },
+  frontTrimOn: {
+    name: 'Fit the trim around the grille',
+    steps: [
+      { do: 'Press the trim below each headlight in until all its clips hold.', tools: [], area: 'car', view: trimView },
+      { do: 'From the wheel openings, tighten the bolts of the trim at both fenders.', tools: ['sockets', 'ratchet'], specs: [snug], stuck: ['If the wheel openings have flares, press them back in.'], area: 'car', view: trimView },
+      { part: 'splashShieldFront', do: 'Put both splash shields back with their screws and push pins.', tools: ['sockets', 'ratchet'], specs: [snug], view: linerView },
+      { part: 'grille', do: 'Tighten the 12 bolts of the trim over the grille and press its two push pins in.', tools: ['sockets', 'ratchet'], specs: [snug], view: grilleTop },
+      { part: 'closeoutPanel', do: 'Lay the panel over the radiator and press the 12 push pins in.', tools: [], view: grilleTop, motion: { kind: 'fit', out: up }, fits: ['closeoutPanel'] },
+    ],
+  },
+  aimHeadlight: {
+    name: 'Set the height of the light',
+    steps: [
+      { part: 'headlight', do: 'Park on level ground, with the headlights 25 ft (7.6 m) from a flat wall and facing it. Turn on the low beams and compare both sides.', specs: [['Distance to the wall', '25 ft (7.6 m)'], ['Upper edge of the light', '1 in (2.5 cm) below the middle of the headlight']], stuck: ['The truck should carry only the driver, with a full tank and the right tire pressure.', 'Push the front bumper down three times first, so that the suspension settles.'], view: { from: [24, 13.254, 34], at: [3, 8.854, 6] } },
+      { part: 'headlight', do: 'If it is too high or too low, turn the screw at the back of the headlight. You reach it through a hole near the front of the fender.', tools: ['bitSet?', 'ratchet'], stuck: ['An arrow in the metal points to the hole.', 'It only moves up and down. The high beam follows.'], view: headlightView },
+    ],
+  },
+  aimFogLight: {
+    name: 'Set the height of the light',
+    steps: [
+      { part: 'fogLight', do: 'Park on level ground, with the fog lights 25 ft (7.6 m) from a flat wall and facing it. Turn on the parking lights and the fog lights.', specs: [['Distance to the wall', '25 ft (7.6 m)'], ['Light on the wall', '4 in (10 cm) below the middle of the fog light']], stuck: ['The truck should carry only the driver, with a full tank and the right tire pressure.'], view: { from: [24, 13.254, 34], at: [3, 8.854, 6] } },
+      { part: 'fogLight', do: 'If it is too high or too low, turn the small wheel at the back of the fog light. It sits behind the bumper.', tools: [], view: { from: [13, 6.754, 17], at: [8.1, 6.054, 7.4] } },
+    ],
+  },
+  swapFogLight: {
+    name: 'Replace the fog light', supplies: ['Fog light, LED, for the same side'],
+    steps: [
+      { part: 'fogLight', do: 'Remove the fasteners of the small panels behind the bumper and take the panels off.', tools: ['sockets', 'ratchet', 'trimTool', 'flashlight'], view: fogView },
+      { part: 'fogLightConnector', do: 'Unplug the fog light.', tools: [], stuck: ['Press the tab first. Pull on the plug, not on the wires.'], view: fogView, motion: { kind: 'pull', out: rearward }, removes: ['fogLightConnector'] },
+      { part: 'fogLightBody', with: ['fogLightScrews', 'fogLight'], do: 'Remove the fasteners that hold the fog light’s bracket to the bumper. Take the light and its bracket out together.', tools: ['sockets', 'ratchet'], view: fogView, pose: fogOut },
+      { part: 'fogLightScrews', do: 'Remove the four screws and take the old light off its bracket. Screw the new one on.', tools: ['bitSet?', 'ratchet'], specs: [['Screws', '4'], snug], view: fogBench, pose: fogOut },
+      { part: 'fogLightBody', with: ['fogLightScrews', 'fogLight'], do: 'Hold the light and its bracket against the bumper and tighten the fasteners.', tools: ['sockets', 'ratchet'], specs: [snug], view: fogView, pose: fogHome },
+      { part: 'fogLightConnector', do: 'Plug the fog light in.', tools: [], stuck: ['Push the plug in until it clicks.'], view: fogView, motion: { kind: 'fit', out: rearward }, fits: ['fogLightConnector'] },
       { part: 'fogLight', do: 'Put the panels back and tighten their fasteners.', tools: ['sockets', 'ratchet'], specs: [snug], view: fogView },
     ],
   },
   tryFrontLights: {
     name: 'Try the lights',
-    steps: [{ do: 'Try the low beams, the high beams, the turn signals and the fog lights.', stuck: ['If the new bulb stays dark, look at its plug and its fuse.', 'If a light points too high or too low now, have the headlights aimed.'], area: 'car', view: { from: [24, 13, 34], at: [3, 8.6, 6] } }],
+    steps: [{ do: 'Try the low beams, the high beams, the turn signals and the fog lights.', stuck: ['If the new light stays dark, look at its plug.'], area: 'car', view: { from: [24, 13.254, 34], at: [3, 8.854, 6] } }],
   },
   // ---- taillight
   openTailgate: {
     name: 'Open the tailgate',
-    steps: [{ part: 'tailgate', do: 'Open the tailgate.', tools: [], stuck: ['Do this before you disconnect the battery. Its lock can be electric.'], view: tailgateView, pose: { parts: ['tailgate', 'tailgateHandle'], pivot: [0, 8.2, -48.1], axis: [1, 0, 0], deg: -90 } }],
+    steps: [{ part: 'tailgate', do: 'Open the tailgate.', tools: [], stuck: ['Do this before you disconnect the battery. Its lock can be electric.'], view: tailgateView, pose: { parts: ['tailgate', 'tailgateHandle'], pivot: [0, 8.454, -48.1], axis: [1, 0, 0], deg: -90 } }],
   },
   taillightOff: {
     name: 'Take the taillight out',
     steps: [
-      { part: 'taillightCovers', do: 'Pry off the two covers at the edge of the box.', tools: ['trimTool'], stuck: ['If the light has no bulbs but only one plug at the back, it is an LED light. Then the whole light is replaced.'], view: screwView, motion: { kind: 'pull', out: inward }, removes: ['taillightCovers'] },
-      { part: 'taillightScrews', do: 'Remove the two screws under them.', tools: ['bitSet?', 'ratchet'], specs: [['Screws', '2']], view: screwView, motion: { kind: 'pull', out: inward }, removes: ['taillightScrews'] },
-      { part: 'taillight', with: ['taillightSocket', 'taillightBulb'], do: 'Pull the light straight back until its two clips let go. Then unplug it.', tools: [], specs: [['Clips', '2, on the outer side']], stuck: ['Don’t pull it to the side. The clips break.', 'Rock it a little up and down if it sticks.', 'Lay it on a towel, so that it doesn’t get scratched.'], view: tailView, pose: lampOut },
+      { part: 'taillightCovers', do: 'Pry out the two push pins at the edge of the box.', tools: ['trimTool'], view: screwView, motion: { kind: 'pull', out: inward }, removes: ['taillightCovers'] },
+      { part: 'taillightScrews', do: 'Remove the two screws next to them.', tools: ['bitSet?', 'ratchet'], specs: [['Screws', '2']], view: screwView, motion: { kind: 'pull', out: inward }, removes: ['taillightScrews'] },
+      { part: 'taillight', do: 'Pull the light straight back until its two clips let go. Then unplug it.', tools: [], specs: [['Clips', '2, on the outer side']], stuck: ['Don’t pull it to the side. The clips break.', 'Rock it a little up and down if it sticks.', 'Lay it on a towel, so that it doesn’t get scratched.'], view: tailView, pose: lampOut },
     ],
   },
-  swapTaillightBulb: {
-    name: 'Replace the bulb', safety: ['bulbHot'], supplies: ['Taillight bulb, the same type as the old one'],
+  swapTaillight: {
+    name: 'Prepare the new light', supplies: ['Taillight, LED, for the same side'],
     steps: [
-      { part: 'taillightSocket', with: ['taillightBulb'], do: 'At the back of the light, twist the socket of the dark bulb counterclockwise and pull it out.', tools: [], specs: [['Sockets', '3']], view: tailBack, pose: lampOut, motion: { kind: 'pull', out: [[0, 0, 0.15], [0, 0, 0.9]] } },
-      { part: 'taillightBulb', with: ['taillightSocket'], do: 'Pull the old bulb straight out of the socket and push the new one straight in.', tools: ['gloves'], specs: [['Bulb type', 'Printed on its base']], stuck: ['Don’t twist the bulb. Only the socket turns.', 'If the socket is burned or green inside, replace it too.'], view: { from: [6.4, 12.5, -50], at: [8.7, 12.2, -52] }, pose: [{ parts: ['taillightSocket'], move: [0, 0, -3.9] }, { parts: ['taillightBulb'], move: [0, 0, -4.3] }] },
-      { part: 'taillightSocket', with: ['taillightBulb'], do: 'Line the socket up with its opening, push it in and turn it clockwise until it locks.', tools: [], specs: [['Turn', 'About 30°']], view: tailBack, pose: lampOut },
+      { part: 'taillight', do: 'Lay the new light beside the old one. The shape, the clips and the plug must be the same.', tools: [], stuck: ['If a blind spot sensor sits at the back of the old light, move it over to the new one.'], view: tailBack, pose: lampOut },
     ],
   },
   taillightOn: {
     name: 'Fit the taillight',
     steps: [
-      { part: 'taillight', with: ['taillightSocket', 'taillightBulb'], do: 'Plug the light in and push it straight forward until both clips click.', tools: [], stuck: ['If it doesn’t go all the way in, the clips aren’t lined up. Don’t force it with the screws.'], view: tailView, pose: lampHome },
+      { part: 'taillight', do: 'Plug the light in and push it straight forward until both clips click.', tools: [], stuck: ['If it doesn’t go all the way in, the clips aren’t lined up. Don’t force it with the screws.'], view: tailView, pose: lampHome },
       { part: 'taillightScrews', do: 'Tighten the two screws.', tools: ['bitSet?', 'ratchet'], specs: [snug], view: screwView, motion: { kind: 'fit', out: inward }, fits: ['taillightScrews'] },
-      { part: 'taillightCovers', do: 'Press the covers in.', tools: [], view: screwView, motion: { kind: 'fit', out: inward }, fits: ['taillightCovers'] },
+      { part: 'taillightCovers', do: 'Press the two push pins in.', tools: [], view: screwView, motion: { kind: 'fit', out: inward }, fits: ['taillightCovers'] },
     ],
   },
   resetBlindSpot: {
     name: 'Reset the blind spot warning',
     steps: [
-      { part: 'tailgate', do: 'Close the tailgate.', tools: [], view: tailgateView, pose: { parts: ['tailgate', 'tailgateHandle'], pivot: [0, 8.2, -48.1], axis: [1, 0, 0], deg: 0 } },
+      { part: 'tailgate', do: 'Close the tailgate.', tools: [], view: tailgateView, pose: { parts: ['tailgate', 'tailgateHandle'], pivot: [0, 8.454, -48.1], axis: [1, 0, 0], deg: 0 } },
       { part: 'taillight', do: 'If the truck has blind spot warning, drive straight for more than a minute. Its sensors sit in the taillights and set themselves again.', specs: [['Speed', 'Over 13 mph (20 km/h)']], stuck: ['Until then the lights in the mirrors can stay on.'], view: tailView },
     ],
   },
@@ -358,7 +392,7 @@ export default {
   },
   tryRearLights: {
     name: 'Try the lights',
-    steps: [{ part: 'stopLight', with: ['taillight'], do: 'Have the helper turn on the lights and the turn signals, press the brake pedal and shift to Reverse while the engine is off.', tools: ['helper'], specs: [['Reverse', 'Ignition on, engine off, parking brake set']], stuck: ['If the new light stays dark, look at its plug and its fuse.'], view: { from: [20, 19, -68], at: [2.5, 13, -42] } }],
+    steps: [{ part: 'stopLight', with: ['taillight'], do: 'Have the helper turn on the lights and the turn signals, press the brake pedal and shift to Reverse while the engine is off.', tools: ['helper'], specs: [['Reverse', 'Ignition on, engine off, parking brake set']], stuck: ['If the new light stays dark, look at its plug and its fuse.'], view: { from: [20, 19.254, -68], at: [2.5, 13.254, -42] } }],
   },
   // ---- cabin air filter
   swapCabinFilter: {

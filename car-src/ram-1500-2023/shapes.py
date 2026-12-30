@@ -2,6 +2,7 @@
 import json
 import math
 import os
+import re
 import struct
 import sys
 
@@ -270,7 +271,7 @@ def cab(name='cab', g=0, mat=paint):
 
 
 # the doors, as (z, y)
-DOOR_F = [(-5.75, 13.6), (-5.6, 11), (-5.75, 7.4), (-6.2, 5.5), (-6.6, 5), (-17.1, 5.05), (-17.1, 18.6), (-14.2, 18.55), (-11.7, 18.15), (-9.95, 17.1), (-6.7, 14.15)]
+DOOR_F = [(-5.75, 13.6), (-5.6, 11), (-5.75, 7.4), (-6.2, 5.5), (-6.6, 5), (-17.1, 5.05), (-17.1, 18.6), (-14.6, 18.5), (-12.9, 18.15), (-11.6, 17.6), (-10.2, 16.75), (-8.1, 15.45), (-6.0, 14.0)]
 DOOR_R = [(-17.1, 5.05), (-26.2, 5.15), (-26.9, 5.5), (-27.2, 6.4), (-27.35, 8.5), (-27.6, 11), (-27.55, 14.2), (-26.7, 17.3), (-26.0, 18.15), (-24.6, 18.55), (-17.1, 18.6)]
 
 
@@ -464,6 +465,40 @@ def pack(path):
     open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(head) + len(out)) + struct.pack('<I4s', len(head), b'JSON') + head + struct.pack('<I4s', len(out), b'BIN\0') + out)
 
 
+# ================ ride height: the scripts work at the height of the drawings. The Off-Road Group raises the truck on its springs by an inch.
+# finish() lifts what the springs carry. The wheels, the hubs and the rear axle stay down, and what joins the two follows from one end to the other
+LIFT = .254
+DOWN = re.compile(r'(tire|rim|barrel|cap|lug_nuts)_(front|rear)|front_(adapter|banjo|caliper|hub|knuckle|pad|rotor|shield|lower_ball|upper_ball|halfshaft_outer|wheel_speed_sensor_bolt).*|steering_tie_rod_end_nut'
+                  r'|rear_(adapter|axle_(?!vent)|banjo|caliper|pad|parking_brake|pinion|driveshaft_bolts|rotor|shield|shock_bolt|stabilizer_(?!link)|stabilizer_link_nut|track_bar_bolt_axle).*')
+ramp = lambda v, down, up: np.clip((v - down) / (up - down), 0, 1)
+low_arm = lambda x: ramp(abs(x), 7.85, 3.7)
+BETWEEN = [  # (name, how far a point goes up, 0 to 1, from where it is)
+    (r'front_lower_arm', lambda x, y, z: low_arm(x)), (r'front_shock_bolt', lambda x, y, z: 0 * x + low_arm(6.7)), (r'front_stabilizer_link.*', lambda x, y, z: 0 * x + low_arm(5.85)),
+    (r'front_stabilizer_bar', lambda x, y, z: 1 - (1 - low_arm(5.85)) * ramp(z, -3.1, -.95)), (r'front_(shock|spring)', lambda x, y, z: low_arm(6.7) + (1 - low_arm(6.7)) * ramp(y, 5.1, 7.25)),
+    (r'front_upper_arm', lambda x, y, z: ramp(abs(x), 6.85, 5.15)), (r'front_hose', lambda x, y, z: ramp(abs(x), 7.7, 4.95)), (r'front_wheel_speed_sensor', lambda x, y, z: ramp(abs(x), 7.5, 5.22)),
+    (r'steering_(tie_rod_inner|tie_rod_nut|tie_rod_outer|boot)', lambda x, y, z: ramp(abs(x), 7.55, 3.3)), (r'front_halfshaft', lambda x, y, z: ramp(abs(x), 7.1, 3.3)),
+    (r'rear_lower_arm(_bolts)?', lambda x, y, z: ramp(z, -35.8, -30.4)), (r'rear_upper_arm(_bolts)?', lambda x, y, z: ramp(z, -36.2, -32.2)), (r'rear_track_bar', lambda x, y, z: ramp(x, 4.9, -4.7)),
+    (r'rear_(shock|spring)', lambda x, y, z: ramp(y, 4.8, 6.9)), (r'rear_stabilizer_link', lambda x, y, z: ramp(y, 4.0, 6.35)), (r'rear_hose', lambda x, y, z: ramp(y, 3.6, 6.2)),
+    (r'rear_wheel_speed_sensor', lambda x, y, z: ramp(y, 4.3, 6.4)), (r'rear_axle_vent_hose', lambda x, y, z: ramp(y, 4.5, 7.4)), (r'rear_driveshaft', lambda x, y, z: ramp(z, -34.6, -19.1)),
+]
+
+
+def lift(group):
+    seen = set()
+    for o in group:
+        name = re.sub(r'_r$', '', o.name)
+        if DOWN.fullmatch(name) or o.data.name in seen:
+            continue
+        seen.add(o.data.name)
+        way = next((f for n, f in BETWEEN if re.fullmatch(n, name)), lambda x, y, z: 0 * x + 1)
+        A, here = np.array(o.matrix_world), np.empty(len(o.data.vertices) * 3)
+        o.data.vertices.foreach_get('co', here)
+        p = here.reshape(-1, 3) @ A[:3, :3].T + A[:3, 3]
+        p[:, 2] += LIFT * way(p[:, 0], p[:, 2], -p[:, 1])
+        o.data.vertices.foreach_set('co', ((p - A[:3, 3]) @ np.linalg.inv(A[:3, :3]).T).ravel())
+        o.data.update()
+
+
 def finish(path, group):
     """Soft normals where a surface bends, sharp ones at edges. Then the group goes into one file."""
     for o in group:
@@ -472,6 +507,7 @@ def finish(path, group):
         for mod in list(o.modifiers):
             with bpy.context.temp_override(object=o, active_object=o):
                 bpy.ops.object.modifier_apply(modifier=mod.name)
+    lift(group)
     bpy.ops.object.select_all(action='DESELECT')
     for o in group:
         o.select_set(True)

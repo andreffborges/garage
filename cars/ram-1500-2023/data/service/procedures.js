@@ -1,14 +1,14 @@
 // Regular service: oil, air filter, brakes, spark plugs, and the fluids of the transmission, the axles and the transfer case.
-const railView = { from: [15, 5.5, 17], at: [4.4, 4.6, 6.5] }, railViewRear = { from: [16, 5.5, -58], at: [4.4, 6, -44] };
-const drainView = { from: [-5.5, 0.8, -8.5], at: [-0.6, 4.4, -2.9] }, filterView = { from: [-8.5, 2.6, 8.2], at: [-2.2, 5.8, 1.3] }, fillerView = { from: [6.5, 16.2, 5.6], at: [1.8, 10.8, -0.4] };
-const boxView = { from: [-11.5, 18, 8], at: [-6.5, 10.8, 0.2] };
+const railView = { from: [15, 5.754, 17], at: [4.4, 4.854, 6.5] }, railViewRear = { from: [16, 5.754, -58], at: [4.4, 6.254, -44] };
+const drainView = { from: [-5.5, 1.054, -8.5], at: [-0.6, 4.654, -2.9] }, filterView = { from: [-8.5, 2.854, 8.2], at: [-2.2, 6.054, 1.3] }, fillerView = { from: [6.5, 16.454, 5.6], at: [1.8, 11.054, -0.4] };
+const boxView = { from: [-11.5, 18.254, 8], at: [-6.5, 11.054, 0.2] };
 const wheelView = { from: [22, 7, 7], at: [9.2, 4.1, 0] }, wheelViewRear = { from: [22, 7, -28], at: [9.2, 4.1, -36.7] };
 const brakeView = { from: [16.5, 8.2, -7.5], at: [8.5, 4.8, -0.9] }, brakeInside = { from: [3.4, 7.2, -8.6], at: [8, 5, -1.2] };
 const brakeViewRear = { from: [16.5, 7.8, -44.5], at: [8.5, 4.1, -38] }, brakeInsideRear = { from: [2.4, 6.4, -45.5], at: [7.9, 4.05, -38.4] };
-const coilView = { from: [10.5, 16.5, 6], at: [2.8, 9.1, -1.1] }, plugView = { from: [9, 14.5, 3.5], at: [2.2, 8.4, -1] }, braceView = { from: [9.5, 15.5, 4.5], at: [3, 10, -1] };
-const panView = { from: [6.5, -2.5, -17], at: [-0.5, 4.5, -11] }, transFill = { from: [-9.5, 2.2, -16], at: [-1.4, 5, -11.4] };
-const frontAxleView = { from: [2, 4.2, 8.5], at: [2.2, 3.8, 1.1] }, rearAxleView = { from: [-7.5, 1.8, -29], at: [-0.7, 3.8, -36.4] }, caseView = { from: [6.5, 2.2, -24.5], at: [1.8, 5, -17.1] };
-const reservoirView = { from: [10, 17, 3], at: [3.6, 12, -1.2] };
+const coilView = { from: [10.5, 16.754, 6], at: [2.8, 9.354, -1.1] }, plugView = { from: [9, 14.754, 3.5], at: [2.2, 8.654, -1] }, braceView = { from: [9.5, 15.754, 4.5], at: [3, 10.254, -1] };
+const panView = { from: [6.5, -2.246, -17], at: [-0.5, 4.754, -11] }, transFill = { from: [-9.5, 2.454, -16], at: [-1.4, 5.254, -11.4] };
+const frontAxleView = { from: [2, 4.454, 8.5], at: [2.2, 4.054, 1.1] }, rearAxleView = { from: [-7.5, 2.054, -29], at: [-0.7, 4.054, -36.4] }, caseView = { from: [6.5, 2.454, -24.5], at: [1.8, 5.254, -17.1] };
+const reservoirView = { from: [10, 17.254, 3], at: [3.6, 12.254, -1.2] };
 
 const down = [[0, -0.4, 0], [0, -2.2, 0]], up = [[0, 0.4, 0], [0, 2.4, 0]], outward = [[0.4, 0, 0], [3.4, 0, 0]], inward = [[-0.4, 0, 0], [-1.6, 0, 0]];
 const coilOut = [[0.04, 0.04, 0], [1.6, 1.6, 0]], behind = [[0, 0, -0.4], [0, 0, -1.8]], rearward = [[0, 0, -0.5], [0, 0, -3]];
@@ -156,8 +156,8 @@ export default {
       { part: 'oilFiller', do: 'Pour the new oil in with a funnel.', tools: ['funnel'], specs: [['Amount', '7 qt (6.6 L) with a new filter'], ['Oil', 'SAE 0W-20, MS-6395']], stuck: ['Pour in 6 qt first and add the rest after you have looked at the dipstick.'], view: fillerView },
       { part: 'oilFillerCap', do: 'Wipe a little oil on the seal of the cap and put the cap on.', tools: [], view: fillerView, motion: { kind: 'turn', deg: -110, lift: 0.5, fit: true }, fits: ['oilFillerCap'] },
       { part: 'oilFilter', with: ['oilDrainPlug'], do: 'Start the engine and let it idle for a minute. Then stop it and look for drips at the filter and the drain plug.', tools: ['flashlight'], stuck: ['If the oil warning stays on for more than a few seconds, stop the engine at once.'], view: filterView },
-      { part: 'engineCover', do: 'Let the engine run for about ten minutes until it is warm. Then stop it and wait five minutes.', view: { from: [6, 19, 9], at: [0, 10.5, -1] } },
-      { part: 'dipstick', do: 'Pull the dipstick out, wipe it, push it all the way in and read it. Add oil until it reaches the top of the SAFE range.', tools: ['rags', 'funnel'], specs: [['Level', 'At the top of the SAFE range, never above it']], stuck: ['The level is only right on level ground, with a warm engine.'], view: { from: [10, 15.5, 5.5], at: [3.5, 10.2, 0.8] } },
+      { part: 'engineCover', do: 'Let the engine run for about ten minutes until it is warm. Then stop it and wait five minutes.', view: { from: [6, 19.254, 9], at: [0, 10.754, -1] } },
+      { part: 'dipstick', do: 'Pull the dipstick out, wipe it, push it all the way in and read it. Add oil until it reaches the top of the SAFE range.', tools: ['rags', 'funnel'], specs: [['Level', 'At the top of the SAFE range, never above it']], stuck: ['The level is only right on level ground, with a warm engine.'], view: { from: [10, 15.754, 5.5], at: [3.5, 10.454, 0.8] } },
       { do: 'Reset the oil change reminder in the instrument cluster.' },
       { do: 'Take the old oil and filter to a parts store or recycling point.' },
     ],
@@ -254,7 +254,7 @@ export default {
     name: 'Try the engine', safety: ['running', 'outside'],
     steps: [
       { part: 'airIntakeClamps', do: 'If you loosened a clamp of the intake tube, push the tube all the way on and tighten the clamp.', tools: ['sockets', 'torqueIn'], specs: [['Torque', '35 in-lb (4 N·m)']], stuck: ['A loose tube lets dust into the engine.'], view: boxView },
-      { part: 'engineCover', do: 'Take all tools out of the engine bay and start the engine. It must idle smoothly, with no warning light.', stuck: ['If it shakes, stop it. A coil isn’t plugged in or not pushed down all the way.'], view: { from: [6, 19, 9], at: [0, 10.5, -1] } },
+      { part: 'engineCover', do: 'Take all tools out of the engine bay and start the engine. It must idle smoothly, with no warning light.', stuck: ['If it shakes, stop it. A coil isn’t plugged in or not pushed down all the way.'], view: { from: [6, 19.254, 9], at: [0, 10.754, -1] } },
     ],
   },
   // ---- transmission

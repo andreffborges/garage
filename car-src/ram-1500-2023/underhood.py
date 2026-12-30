@@ -1,6 +1,6 @@
 """The small parts under the hood and at the front: grille shutters, horns, washer system, wiper drive, hood props and release cable,
 vacuum pump of the brakes, battery sensor, ignition capacitors, oil cooler tube, transmission vent and parking release cable,
-refrigerant lines, bulbs, sensors, ground points, and the bolts of some brackets.
+refrigerant lines, plugs and bolts of the lights, tow hooks, sensors, ground points, and the bolts of some brackets.
 
     python car-src/ram-1500-2023/underhood.py OUT_FOLDER       (from the root of the repo)
 
@@ -17,7 +17,6 @@ conduit = m.material('conduit', (.02, .02, .021), 0, .75)
 bottle = clear('washer_bottle', (.72, .82, .9), .62, .35)
 yellow = m.material('cap_yellow', (.85, .6, .02), 0, .5)
 white = m.material('plug_white', (.75, .75, .72), 0, .5)
-bulb_glass = clear('bulb_glass', (.85, .88, .9), .35)
 seal = m.material('seal_green', (.05, .3, .12), 0, .6)
 alone = lambda name, *a: put(name, *a, twin=False)
 unit = lambda v: V(*v) / np.linalg.norm(V(*v))
@@ -324,53 +323,27 @@ alone('ac_pressure_sensor', tube('tool', [t, t + Y * .1], .1, zinc, sides=6), tu
 r0 = V(3.28, 7.1, 5.47)
 alone('ac_receiver_plug', tube('tool', [r0 - Y * .1, r0 - Y * .08, r0 + Y * .01], [.09, .115, .115], alu, sides=16, bend=False), tube('tool', [r0 - Y * .13, r0 - Y * .09], .05, dark, sides=6))
 
-# ================ lamps: the bulbs behind the reflectors, each with its socket, and the round covers at the back of the housing
+# ================ LED lamps: no bulbs, only plugs and bolts
 now[0] = 'front_end'
 aim = unit((.69, 0, .72))                                    # square to the back of the housing
-LOW_B, HIGH_B, TURN_B = V(8.2, 10.28, 6.6) - aim * .5, V(7.05, 9.71, 7.3) - aim * .27, V(6.7, 10.55, 7.6) - aim * .16
-
-
-def lamp_bulb(p, d, k=1.0, up=(0, 1, 0), foot=True):
-    """A halogen bulb: the glass, the metal collar, the round base with its three tabs, and the socket that turns off at a right angle."""
-    d, u = unit(d), unit(up)
-    s = np.cross(d, u)
-    out = [tube('tool', [p, p + d * .03 * k, p + d * .035 * k, p + d * .06 * k], [.1 * k, .1 * k, .075 * k, .075 * k], plastic, sides=16, bend=False)]
-    out += [brick(p + d * .02 * k + (u * math.cos(a_) + s * math.sin(a_)) * .09 * k, d, u, .05 * k, .05 * k, .025 * k, plastic) for a_ in np.radians((0, 120, 240))]
-    return out + ([brick(p + u * .02 * k, -d, u, .15 * k, .17 * k, .1 * k, plastic), brick(p - d * .05 * k - u * .05 * k, -u, d, .13 * k, .09 * k, .14 * k, plastic)] if foot else [])
-
-
-def filament(p, d, k=1.0):
-    d = unit(d)
-    return [tube('tool', [p + d * h * k for h in (.05, .17, .2, .22)], [.045 * k, .045 * k, .03 * k, .012 * k], bulb_glass, sides=12, bend=False), rod(p + d * .08 * k, p + d * .15 * k, .01 * k, zinc, 6)]
-
-
-put('headlight_bulb_low', lamp_bulb(LOW_B - aim * .1, aim, .9), filament(LOW_B - aim * .1, aim, .75))
-put('headlight_bulb_high', lamp_bulb(HIGH_B - aim * .1, aim, .9), filament(HIGH_B - aim * .1, aim, .75))
-
-
-def cap_round(p, r):
-    """A cover that twists off: a flange with a pale seal, a low dome with ridges, and a bar to turn it by."""
-    s, u = np.cross(aim, Y), Y
-    ring = lambda k, rr, wave=0.0: [tuple(p - aim * k + (s * math.cos(a_) + u * math.sin(a_)) * (rr + wave * (i % 4 < 2))) for i, a_ in enumerate(np.linspace(0, 2 * math.pi, 40, endpoint=False))]
-    return [rod(p + aim * .03, p - aim * .02, r * 1.04, white, 28), loft('tool', [ring(.015, r), ring(.06, r), ring(.065, r * .9), ring(.13, r * .84), ring(.17, r * .68), ring(.19, r * .4)], plastic),
-            [brick(p - aim * .1 + (s * math.cos(a_) + u * math.sin(a_)) * r * .62, -aim, s * math.cos(a_) + u * math.sin(a_), .02, r * .44, .075, plastic) for a_ in np.radians(np.arange(0, 360, 45))], brick(p - aim * .16, -aim, (.3, 1, 0), .05, r * 1.3, .07, plastic, .9)]
-
-
-BACK_L, BACK_H = V(8.2, 10.28, 6.6) - aim * .95, V(7.05, 9.71, 7.3) - aim * .75
-put('headlight_cap_low', cap_round(BACK_L, .36))
-put('headlight_cap_high', cap_round(BACK_H, .3))
-T = V(6.7, 10.55, 7.6) - aim * 1.0
-put('turn_signal_socket', tube('tool', [T + aim * .02, T - aim * .05, T - aim * .055, T - aim * .16], [.17, .17, .11, .11], plug_grey, sides=16, bend=False), [brick(T - aim * .1 + Y * .1 * k, -aim, Y, .04, .08, .12, plug_grey) for k in (-1, 1)], plug(T - aim * .16, -aim, Y, .16, .12, .2))
 H = V(7.6, 9.46, 6.88) - aim * .76                          # the main connector of the lamp
 put('headlight_connector', tube('tool', [H + aim * .03, H - aim * .04, H - aim * .045, H - aim * .1], [.15, .15, .125, .125], plug_grey, sides=20, bend=False), brick(H - aim * .1, -aim, Y, .2, .15, .16, plug_black), brick(H - aim * .14 + Y * .085, -aim, Y, .09, .03, .1, plug_grey),
     line([H - aim * .25, H - aim * .34 - Y * .01, H - aim * .42 - Y * .09, H - aim * .46 - Y * .3], .055, conduit, 8))
-put('headlight_bolts', [hexbolt((x, 11.06, z), Y, .07, .02) for x, z in ((7.62, 6.25), (7.2, 6.45))], hexbolt((8.68, 9.62, 4.65), (-.69, 0, -.72), .07, .03), [box((x - .17, 11.035, z - .17), (x + .17, 11.06, z + .17), black) for x, z in ((7.62, 6.25), (7.2, 6.45))], brick((8.68, 9.62, 4.65), (.69, 0, .72), Y, .3, .3, .035, black))
-# fog lamp
-c, d = V(8.1, 5.7 + UP, 7.45), unit((.12, 0, .99))
-b0, side = c - d * .1, unit(np.cross(d, Y))
-put('fog_light_bulb', lamp_bulb(b0 - d * .03, d, 1.5, foot=False), filament(b0 - d * .0, d, .9), [tube('tool', [b0 - d * .02, b0 - d * .12, b0 - d * .16], [.12, .12, .09], plastic, sides=14, bend=False)], brick(b0 - d * .15 - Y * .06, -Y, d, .17, .13, .1, plastic), plug(b0 - d * .15 - Y * .15, -Y, d, .17, .13, .14))
-ears = [b0 + d * .1 + side * a_ * .29 + Y * b_ * .29 for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-put('fog_light_screws', [brick(p - d * .03, d, Y, .16, .16, .06, black) for p in ears], [hexbolt(p - d * .03, -d, .045, .08) for p in ears[:2] + ears[3:]])
+put('headlight_bolts', [hexbolt((x, 11.06, z), Y, .07, .02) for x, z in ((7.62, 6.25), (7.2, 6.45))], [box((x - .17, 11.035, z - .17), (x + .17, 11.06, z + .17), black) for x, z in ((7.62, 6.25), (7.2, 6.45))])
+put('headlight_side_bolt', hexbolt((8.68, 9.62, 4.65), (-.69, 0, -.72), .07, .03), brick((8.68, 9.62, 4.65), (.69, 0, .72), Y, .3, .3, .035, black))
+# fog lamp: the body behind the flat lens, its plug, and a screw at each corner
+F, d = V(8.15, 5.9, 6.75), unit((.2, 0, .98))
+side = unit(np.cross(d, Y))
+put('fog_light_body', brick(F - d * .1, -d, Y, 1.3, .44, .4, plastic, .85), [brick(F - d * .1 + side * a_ * .72 + Y * b_ * .24, d, Y, .2, .2, .06, black) for a_ in (-1, 1) for b_ in (-1, 1)])
+put('fog_light_connector', plug(F - d * .5 - Y * .05, -d, Y, .2, .15, .22), line([F - d * .72 - Y * .05, F - d * .84 - Y * .12, F - d * .9 - Y * .4], .04, conduit, 8))
+put('fog_light_screws', [hexbolt(F - d * .11 + side * a_ * .72 + Y * b_ * .24, -d, .045, .1) for a_ in (-1, 1) for b_ in (-1, 1)])
+
+# ================ tow hooks: a forged loop under the end of each rail, out through the opening in the bumper, held by two bolts from below
+now[0] = 'front_end'
+T0 = 4.67
+loop = [(4.34, 7.05), (4.52, 7.5), (4.72, 8.1), (4.86, 8.6), (5.02, 8.95), (5.32, 9.12), (5.62, 8.95), (5.7, 8.6), (5.42, 8.0), (5.0, 7.4), (4.62, 6.95)]
+put('tow_hook', tube('tool', [(x, T0, z) for x, z in loop], .125, frame_black, ry=.095, sides=14), prism(round_off([(4.1, 6.55), (4.62, 6.55), (4.78, 7.0), (4.72, 7.5), (4.36, 7.55), (4.05, 7.9), (4.02, 7.0)], .1), 'y', T0 - .1, T0 + .1, frame_black))
+put('tow_hook_bolts', hexbolt((4.4, T0 - .1, 6.95), -Y, .13, .3), hexbolt((4.18, T0 - .1, 7.55), -Y, .1, .3))
 
 # ================ sensors
 q0 = V(4.75, 7.5, 4.85)
