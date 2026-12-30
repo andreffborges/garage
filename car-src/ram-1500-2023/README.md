@@ -32,7 +32,7 @@ From the repo's folder, with `pip install bpy`:
 | Tires 275/55R20 | They come with the optional 20 inch wheels, which the photo shows. The Big Horn's standard size, and the only one that the manual names, is 275/65R18. Photos of the truck from below look more like an 18 inch wheel: the rim is about 0.61 of the tire. Marked `*` |
 | All torques, the number of pistons and their size, the minimum rotor thickness | Service manual, the Torque Specifications and Specifications pages of Front Suspension, Rear Suspension, Steering, Brakes, Tires & Wheels, Front Axle, Rear Axle, Driveshafts, Transfer Case, Exhaust, Engine, Fuel, Ignition, Cooling, Accessory Drive, Starting, Charging, eTorque, Automatic Transmission, Electronic Control Modules, Body, Frame, Hood, Wipers, Air Conditioning and Restraints |
 | Fluids, how much of them, firing order, spark plug gap, fuel pressure, opening temperature of the thermostat | Service manual, the same pages, in the entry for the engine with eTorque |
-| Axle ratio 3.21 | The label on the front axle of the truck in the photos. The [2023 order guide](https://xr793.com/wp-content/uploads/2023/01/2023-Ram-1500.pdf) offers the locking rear axle of the Off-Road Group only with 3.92, so the parts list says to check it |
+| Axle ratio 3.21 | The label on the front axle of the truck in the photos. The [2023 order guide](https://xr793.com/wp-content/uploads/2023/01/2023-Ram-1500.pdf) offers the locking rear axle of the Off-Road Group only with 3.92, but the owner confirms 3.21 |
 | Rear axle C235 | The manual lists two. The other one, 256RBI, comes with the Max Tow package and only with 3.92 |
 | Lug nuts M14 x 1.50, 22 mm, bolt circle 6 x 139.7 mm | Service manual, Tires & Wheels |
 | Rotors 378 x 30 mm in front, 375 x 22 mm at the rear | Parts shops: [front](https://www.americantrucks.com/dynamic-friction-ram1500-oe-replacement-premium-vented-6-lug-rotor-front-600-40120.html), [rear](https://www.americantrucks.com/dynamic-friction-ram1500-oe-replacement-premium-vented-6-lug-rotor-rear-600-40121.html). Their minimum thickness is the manual's. Marked `*`, as the manual gives 336 x 28 mm in front, thinner than its own minimum of 28.4 mm, and 350 x 22 mm at the rear |
@@ -40,7 +40,7 @@ From the repo's folder, with `pip install bpy`:
 | Dual exhaust | The owner of the truck. The parts and how they join are the manual's dual layout; trucks with one tailpipe differ from the muffler back |
 | How many bolts and nuts | The text of the removal steps, and where it gives no number, the drawings: two each for the caliper adapters, the calipers, the rear jounce bumper, the master cylinder, each rear stabilizer bar bracket, the left mount of the front axle, each side of the exhaust manifold and each exhaust flange. On the engine and the transmission nearly all counts are read off the numbered or marked fasteners in the drawings |
 
-The service manual is on [lemon-manuals.la](https://lemon-manuals.la/Dodge%20and%20Ram/2023/): 1500 Big Horn, 4D Pickup Crew Cab, 5.7L, 4WD. It has two entries: engine code EZL is with eTorque, like this truck, and EZH is without. The torque pages of the brakes, steering and both suspensions are the same in both.
+The service manual is on [lemon-manuals.la](https://lemon-manuals.la/Dodge%20and%20Ram/2023/): 1500 Big Horn, 4D Pickup Crew Cab, 5.7L, 4WD. Engine code EZL is with eTorque, like this truck, and EZH is without. The torque pages of the brakes, steering and both suspensions are the same in both. Each has an entry for automatic and one for part-time control of the transfer case. The owner says the truck has 4WD AUTO, so its entry is EZL with automatic control. For EZL, the lists of pages of the two differ only in the transfer case.
 
 ## Belt jobs
 
@@ -67,7 +67,7 @@ How it drives is worked out 600 times a second, the way driving simulators do it
 - **Tires:** each of the four pushes sideways by how far it slips, up to a limit, by the curve known as [Pacejka's magic formula](https://en.wikipedia.org/wiki/Hans_B._Pacejka). The limit follows the weight on that tire, and what it uses for gas or brakes is missing for the turn. The slip of the front and rear tires is worked out as in Marco Monster's car model ([carphysics2d](https://github.com/spacejack/carphysics2d)). No code is taken from it. So the front wheels turn as far as you steer at any speed, and at high speed the truck then runs wide.
 - **Weight:** the body rides on four springs, dampers and stabilizer bars, and each wheel moves on its own on the spring of its tire. Speeding up, braking, turning and bumps move the weight from wheel to wheel.
 - **Engine:** torque by rpm, a converter that slips below its stall speed, and eight gears that shift by speed and gas.
-- **Helpers:** antilock brakes, stability control and four-wheel drive on demand, each in a simple form. Without them it spins in a hard turn, and the rear tires alone can't put the power down. Whether the truck has 4WD Auto was not checked.
+- **Helpers:** antilock brakes, stability control and four-wheel drive on demand, each in a simple form. Without them it spins in a hard turn, and the rear tires alone can't put the power down. The truck’s 4WD AUTO setting does this with a clutch in the transfer case.
 
 Where the numbers are from:
 
@@ -84,7 +84,7 @@ The order of the steps, the torques, the fluids and the amounts are the manual's
 
 - The 13 mm socket for the oil drain plug comes from [a list of drain plug sizes](https://lancelhoff.com/oil-drain-plug-sizes/) and [a parts shop](https://americantrucks.com/ram1500-pilot-point-engine-oil-pan-drain-plug-m14-150-head-size-13mm-090-172cd.html). The hex bits for the plugs of the transmission and the axles are not in the manual. These tools have a question mark.
 - Where to find Brake Service in the settings of the screen: the owner's manuals for [2019](https://www.manualslib.com/manual/2027851/Ram-1500-2019.html?page=135) and [2020](https://www.manualslib.com/manual/1737169/Ram-1500-2020.html?page=223). Marked `*`.
-- The transfer case is the 48-12 with part-time four-wheel drive. Trucks with a 4WD AUTO setting have a 48-11 or 48-13, which take another fluid. The step says so.
+- The transfer case is the 48-11 with a clutch for 4WD AUTO. The manual’s page of fluids also lists a 48-13 with 4WD AUTO, which takes 1.8 L, but has no other page on it in the entry for this truck. Trucks without 4WD AUTO have a 48-12, which takes another fluid and another torque. The step says so. The manual takes the skid plate off to change the fluid of the 48-11.
 - The oil for the rear axle depends on the axle ratio and on limited slip. The steps are not for the axle of the Max Tow package, which takes SAE 80W-90, 2.9 L, and 20 ft-lb (27 N·m) at the fill plug.
 - The spark plug socket, the bit for the small rotor bolts and the 3/8 in square drive for the transfer case plugs: the manual names no sizes. The drawings show a round head with a recess, and square holes. These tools have a question mark too.
 - That the 48 V cable is clipped to the brace of the motor generator is in the manual's drawing, not in its steps.
@@ -95,7 +95,7 @@ The order of the steps, the torques, the fluids and the amounts are the manual's
 Battery, jump-start, coolant, thermostat, hoses, brake fluid, wheels, lights, cabin air filter and wiper blades. The order, the torques and the fluids are the manual's. What is not from it, or needs a look at the truck:
 
 - Jump-start: the service manual puts the last black clamp on the negative post of the flat battery. The [2023 owner's manual](https://vehicleinfo.mopar.com/assets/publications/en-us/Ram/2023/1500_DT/5690659_23_DT_OM_EN_USC_DIGITAL_E6.pdf), page 310, warns that this can make the battery explode, and uses bare metal away from the battery. The steps follow the owner's manual.
-- Lights: the truck has LED headlights, fog lights and taillights. They have no bulbs, so the three jobs replace the whole light. The steps are the manual's. Only for the headlight does it say that the LEDs are not serviced on their own. For the LED fog light it only has steps for the whole light, and for the taillight it doesn't mention LEDs. Its aiming pages give the distance to the wall and the height of the light. The owner says LED lights without naming each one; the [order guide](https://xr793.com/wp-content/uploads/2023/01/2023-Ram-1500.pdf) sells all three together on the Big Horn. Trucks with bulbs need other steps. The manual gives a torque for the grille bolts, but none for the bolts of the lights.
+- Lights: the truck has LED headlights, fog lights and taillights. They have no bulbs, so the three jobs replace the whole light. The steps are the manual's. Only for the headlight does it say that the LEDs are not serviced on their own. For the LED fog light it only has steps for the whole light, and for the taillight it doesn't mention LEDs. Its aiming pages give the distance to the wall and the height of the light. The owner confirms that all three are LED; the [order guide](https://xr793.com/wp-content/uploads/2023/01/2023-Ram-1500.pdf) sells them together on the Big Horn. Trucks with bulbs need other steps. The manual gives a torque for the grille bolts, but none for the bolts of the lights.
 - Taking the grille off: the manual frees the trim below the headlights first, which bends. In the app that trim is part of the fenders, so the grille passes through its edge as it comes off.
 - Coolant: the manual fills only the bottle. Filling the radiator at its neck first, and pouring back as much as came out, is shop practice. The steps for the lower seal say "if one covers the drain", because the manual names a splash shield there that its drawings don't show.
 - Brake fluid: the order of the wheels and the bleeding are the manual's. Taking all four wheels off and drawing the old fluid out of the reservoir first are not. The manual's maintenance schedule has no interval for it.
@@ -110,7 +110,6 @@ All of them are marked `*`.
 - The three upper nuts of a front shock: "Upper Shock Mount to Frame" 46 ft-lb, new nuts, and "Shock Absorber Upper Nut" 52 ft-lb. Both are shown.
 - The shock rod nut: 26 ft-lb in two rows, and only one of them asks for a new nut.
 - The bracket bolts of the brake hoses: one row for front and rear gives 20 N·m and 16 ft-lb, though 20 N·m is 15 ft-lb, and another gives 12 N·m (9 ft-lb) for the front.
-- The plugs of the transfer case: 19 N·m and 15 ft-lb, though 19 N·m is 14 ft-lb.
 - The bolts between the rear driveshaft and the axle: one torque for M10 and one for M12, without saying which truck has which.
 - The nuts of the exhaust manifold heat shields: 89 in-lb (10 N·m) in the table and 70 in-lb (8 N·m) in the steps for the right side.
 - The nut that clamps the battery sensor to the negative post: 44 in-lb (5 N·m) in three tables and 62 in-lb (7 N·m) in the eTorque table. Both are shown.
@@ -193,4 +192,4 @@ Not marked, because one of the two is clearly a slip:
 - The wires of the sensors low on the engine, and most wiring inside the cab.
 - The motor of the sliding rear window, and the heating wires in its glass.
 - The flaps inside the heater box, and the tweeters of the larger sound systems.
-- The torque of the condenser bolts, the nuts of the motor generator's bridge, the coolant tubes of the transmission heater, the nuts between the transfer case and the transmission, and many small screws in the doors and the heater box: the manual gives none.
+- The torque of the condenser bolts, the nuts of the motor generator's bridge, the coolant tubes of the transmission heater, and many small screws in the doors and the heater box: the manual gives none.
