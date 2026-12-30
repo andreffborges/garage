@@ -70,6 +70,21 @@ def pulley(c, r, z0, z1, mat=steel, grooves=6, hub=.16):
     return [turn(rim, c, mat), turn([(hub * .3, zm - .06), (r - .05, zm - .06), (r - .05, zm + .02), (hub * .3, zm + .02)], c, mat), rod((*c, z0), (*c, z1 - .02), hub, mat, 28)]
 
 
+def cut_ring(wheel, c):
+    """An idler: three small marks on its web, as on the pressed ones."""
+    for q in np.radians((90, 210, 330)):
+        cut(wheel[1], rod((c[0] + .225 * math.cos(q), c[1] + .225 * math.sin(q), 0), (c[0] + .225 * math.cos(q), c[1] + .225 * math.sin(q), 99), .04, steel, 14))
+    return wheel
+
+
+def windows(wheel, c, r0, r1, n, z):
+    """Openings in the web of a pulley, as round slots between r0 and r1."""
+    mid, half = (r0 + r1) / 2, (r1 - r0) / 2
+    for q in np.radians(np.arange(n) * 360 / n + 90):
+        cut(wheel[1], rod((c[0] + mid * math.cos(q), c[1] + mid * math.sin(q), z - 1), (c[0] + mid * math.cos(q), c[1] + mid * math.sin(q), z + 1), half, steel, 24))
+    return wheel
+
+
 def loop(pulleys, z0, z1, thick=.055):
     """A belt around pulleys (x, y, radius, 1 for counterclockwise as seen from the front or -1), in order."""
     n, line = len(pulleys), []
@@ -356,8 +371,9 @@ part('crank_pulley_bolt', bolt((0, 0, FRONT[1]), (0, 0, 1), .15, .8), rod((0, 0,
 # ---- water pump
 hull = [(-1.1, 3.14), (-.05, 3.14), (.55, 2.9), (1.0, 2.52), (1.42, 2.2), (1.3, 1.98), (.82, 1.36), (.6, 1.18), (-.1, 1.06), (-.7, 1.06), (-1.12, .52), (-1.38, .62), (-1.3, 1.3), (-1.7, 1.68), (-1.7, 1.92), (-1.36, 2.2), (-1.25, 2.6)]
 part('water_pump', prism(hull, 'z', Z, Z + .2, cast), [slab([[V(PUMP[0] + math.cos(q) * r_ + math.sin(q) * k, PUMP[1] + math.sin(q) * r_ - math.cos(q) * k, z) for r_, k in ((.4, -.03), (.4, .03), (.75, .03), (.75, -.03))] for z in (Z + .15, Z + .3)], cast) for q in np.radians((20, 75, 130, 250, 305))], [rod((x, y, Z), (x, y, Z + .28), .14, cast) for x, y in PUMP_BOLTS + PUMP_STUDS], rod((*PUMP, Z + .18), (*PUMP, Z + .5), .45, cast, 36), rod((*PUMP, Z + .5), (*PUMP, FRONT[0] + .05), .16, steel),
-     pulley(PUMP, RP, *FRONT, steel, 6, .2), tube('tool', [(.0, 1.7, Z + .2), (.3, 2.05, Z + .2), (.5, 2.3, Z + .2)], (.3, .28, .2), cast), tube('tool', [(-.5, 1.6, Z + .3), (-1.0, .98, Z + .5), (-2.0, -.02, Z + .55)], (.34, .3, .29), cast, sides=24),
+     tube('tool', [(.0, 1.7, Z + .2), (.3, 2.05, Z + .2), (.5, 2.3, Z + .2)], (.3, .28, .2), cast), tube('tool', [(-.5, 1.6, Z + .3), (-1.0, .98, Z + .5), (-2.0, -.02, Z + .55)], (.34, .3, .29), cast, sides=24),
      tube('tool', [(-.55, 2.2, Z + .2), (-.95, 2.45, Z + .32), (-1.22, 2.66, Z + .42)], (.3, .3, .3), cast, sides=24), [tube('tool', [(-1.1, y, Z + .16), (-1.5, y + .1, Z + .3), (-1.95, y + .14, Z + .3)], .1, steel, sides=14) for y in (1.62, 2.02)])
+part('water_pump_pulley', windows(pulley(PUMP, RP, *FRONT, steel, 6, .2), PUMP, .3, .54, 5, FRONT[0]))
 part('water_pump_bolts', [bolt((x, y, Z + .28), (0, 0, 1), .08, .34) for x, y in PUMP_BOLTS])
 part('water_pump_studs', [[bolt((x, y, Z + .28), (0, 0, 1), .08, .7), rod((x, y, Z + .3), (x, y, Z + .66), .045, zinc, 12)] for x, y in PUMP_STUDS])
 T, N = V(-1.22, 2.66, Z + .42), V(-.8, .5, .2)
@@ -379,14 +395,16 @@ part('accessory_belt', loop(main, REAR[0] + .02, REAR[1] - .02))
 part('water_pump_belt', loop([(*CRANK, RC, 1), (*PUMP, RP, 1)][::-1], FRONT[0] + .02, FRONT[1] - .02))
 SHOCK = V(.78, 2.98)
 A3 = lambda p, z: V(p[0], p[1], z)
-part('belt_tensioner_hydraulic', prism(round_off([(.98, .28), (1.24, .28), (1.4, .6), (2.2, .98), (2.24, 1.28), (1.9, 1.32), (1.25, 1.42), (1.12, 1.95), (.9, 1.95), (.86, 1.4), (.78, .95)], .1), 'z', Z + .22, Z + .36, iron), box((1.05, .36, Z + .3), (1.17, .48, Z + .364), dark), pulley(ARM, RT, *REAR, steel, 0, .14), rod(A3(PIVOT, Z), A3(PIVOT, Z + .4), .2, cast, 28), rod(A3((1.0, 1.85), Z + .3), A3((1.0, 1.85), Z + .56), .14, cast, 24))
+part('belt_tensioner_hydraulic', prism(round_off([(.98, .28), (1.24, .28), (1.4, .6), (2.2, .98), (2.24, 1.28), (1.9, 1.32), (1.25, 1.42), (1.12, 1.95), (.9, 1.95), (.86, 1.4), (.78, .95)], .1), 'z', Z + .22, Z + .36, iron), box((1.05, .36, Z + .3), (1.17, .48, Z + .364), dark), rod(A3(ARM, Z + .3), A3(ARM, REAR[1] + .01), .09, steel, 20), rod(A3(PIVOT, Z), A3(PIVOT, Z + .4), .2, cast, 28), rod(A3((1.0, 1.85), Z + .3), A3((1.0, 1.85), Z + .56), .14, cast, 24))
+part('belt_tensioner_hydraulic_pulley', cut_ring(pulley(ARM, RT, *REAR, steel, 0, .14), ARM))
 part('belt_tensioner_strut', rod(A3((1.0, 1.85), Z + .46), A3(SHOCK, Z + .46) * .45 + A3((1.0, 1.85), Z + .46) * .55, .13, cast, 24), rod(A3((1.0, 1.85), Z + .46), A3(SHOCK, Z + .46), .085, steel, 20), rod(A3(SHOCK, Z), A3(SHOCK, Z + .58), .14, cast, 24))
 part('belt_tensioner_pivot_bolt', bolt(A3(PIVOT, Z + .4), (0, 0, 1), .13, .8))
 part('belt_tensioner_strut_bolt', bolt(A3(SHOCK, Z + .58), (0, 0, 1), .1, .9))
 part('belt_tensioner_stop', prism([(1.5, 2.72), (1.78, 2.72), (1.78, 2.2), (1.66, 1.56), (1.44, 1.56), (1.5, 2.1)], 'z', Z, Z + .2, iron), prism([(1.44, 1.56), (1.66, 1.56), (1.68, 1.68), (1.45, 1.68)], 'z', Z + .2, Z + .4, iron),
      prism([(1.71, 2.12), (1.76, 2.12), (1.68, 1.6), (1.62, 1.6)], 'z', Z + .2, Z + .36, iron), prism([(1.5, 2.12), (1.54, 2.12), (1.49, 1.6), (1.44, 1.6)], 'z', Z + .2, Z + .36, iron))
 part('belt_tensioner_stop_bolts', [bolt((x, y, Z + .2), (0, 0, 1), .07, .5) for x, y in ((1.63, 2.58), (1.65, 2.28))])
-part('belt_tensioner_spring', rod(A3(BASE_S, Z), A3(BASE_S, Z + .27), .4, iron, 40), box((2.2, 1.4, Z + .1), (2.42, 1.56, Z + .27), iron), rod(A3((2.31, 1.46), Z + .2), A3((2.31, 1.46), Z + .274), .035, dark, 16), slab([[V(1.98, 1.95, z), V(2.52, 1.95, z), V(2.4, 3.05, z), V(2.1, 3.05, z)] for z in (Z + .24, Z + .38)], iron), pulley(SPRING, RS, *REAR, plastic, 0, .14), rod(A3(SPRING, Z + .3), A3(SPRING, REAR[1]), .1, steel))
+part('belt_tensioner_spring', rod(A3(BASE_S, Z), A3(BASE_S, Z + .27), .4, iron, 40), box((2.2, 1.4, Z + .1), (2.42, 1.56, Z + .27), iron), rod(A3((2.31, 1.46), Z + .2), A3((2.31, 1.46), Z + .274), .035, dark, 16), slab([[V(1.98, 1.95, z), V(2.52, 1.95, z), V(2.4, 3.05, z), V(2.1, 3.05, z)] for z in (Z + .24, Z + .38)], iron), rod(A3(SPRING, Z + .3), A3(SPRING, REAR[1] + .01), .09, steel, 20))
+part('belt_tensioner_spring_pulley', cut_ring(pulley(SPRING, RS, *REAR, plastic, 0, .14), SPRING))
 part('belt_tensioner_spring_bolt', bolt(A3(BASE_S, Z + .27), (0, 0, 1), .1, .62))
 
 # ---- motor generator
@@ -394,7 +412,8 @@ G0, G1 = 4.55, Z + .36                                       # its rear and fron
 part('motor_generator', rod((*MGU, G0 + .1), (*MGU, G1 - .08), .74, cast, 48), [turn([(.7, z), (.78, z), (.78, z + .04), (.7, z + .04)], MGU, cast) for z in np.linspace(G0 + .3, G1 - .4, 6)],
      loft('tool', [[(x, y, z) for x, z in round_off([(.36, G0), (2.54, G0), (2.54, G1), (.36, G1)], .1)] for y in (4.9, 5.75)], cast), loft('tool', [[(1.45 + (x - 1.45) * w, y, 5.3 + (z - 5.3) * w) for x, z in round_off([(.32, G0 - .04), (2.58, G0 - .04), (2.58, G1 + .04), (.32, G1 + .04)], .1)] for y, w in ((5.75, 1), (5.88, .98))], plastic),
      [box((x, 5.86, G0 + .15), (x + .05, 5.98, G1 - .5), cast) for x in np.linspace(.55, 2.3, 14)], prism(round_off([(.36, 4.95), (2.54, 4.95), (2.5, 3.3), (2.0, 3.3), (1.9, 2.76), (1.5, 2.76), (.95, 2.95), (.92, 3.5), (.34, 3.5)], .08), 'z', Z + .05, G1 - .1, cast),
-     pulley(MGU, RM, *REAR, steel, 7, .12), rod((*MGU, G1 - .1), (*MGU, REAR[1]), .1, steel), rod((.36, 5.35, 5.2), (.12, 5.35, 5.2), .13, plastic), rod((2.54, 5.3, 5.2), (2.72, 5.3, 5.2), .2, plastic), box((1.95, 3.5, G0 + .02), (2.25, 4.3, G0 + .2), cast), rod((2.1, 4.72, G0 + .24), (2.56, 4.72, G0 + .24), .13, cast))
+     rod((*MGU, G1 - .1), (*MGU, REAR[0] - .01), .1, steel), rod((.36, 5.35, 5.2), (.12, 5.35, 5.2), .13, plastic), rod((2.54, 5.3, 5.2), (2.72, 5.3, 5.2), .2, plastic), box((1.95, 3.5, G0 + .02), (2.25, 4.3, G0 + .2), cast), rod((2.1, 4.72, G0 + .24), (2.56, 4.72, G0 + .24), .13, cast))
+part('motor_generator_pulley', pulley(MGU, RM, *REAR, steel, 7, .12), prism([(MGU[0] + .085 * math.cos(q), MGU[1] + .085 * math.sin(q)) for q in np.radians(np.arange(6) * 60)], 'z', REAR[1] - .02, REAR[1] + .05, zinc))
 part('motor_generator_bolts_large', [bolt((x, y, G1 - .1), (0, 0, 1), .1, .75) for x, y in M10])
 part('motor_generator_bolts_small', [bolt((x, y, G1 - .1), (0, 0, 1), .08, .7) for x, y in M8])
 part('motor_generator_bolt_rear', bolt((2.25, 3.6, G0 + .11), (1, 0, 0), .08, .5))
@@ -415,8 +434,11 @@ part('generator_brace_bolts_rear', [bolt(p + ALONG * .13, ALONG, .075, .3) for p
 
 # ---- air conditioning compressor
 x, y = AC
-part('ac_compressor', rod((x, y, 4.75), (x, y, Z + .36), .52, cast, 40), rod((x, y, 4.9), (x, y, 5.5), .56, cast, 40), pulley(AC, RA, *REAR, steel, 7, .24), rod((x, y, Z + .3), (x, y, REAR[1] + .06), .4, steel, 32), [rod((a - .5, b_, c), (a, b_, c), .14, cast) for a, b_, c in AC_FIX], [box((x - .1, min(b_, 0), c - .1), (x + .1, max(b_, 0), c + .1), cast) for a, b_, c in AC_FIX[:2]],
+part('ac_compressor', rod((x, y, 4.75), (x, y, Z + .36), .52, cast, 40), rod((x, y, 4.9), (x, y, 5.5), .56, cast, 40), [rod((a - .5, b_, c), (a, b_, c), .14, cast) for a, b_, c in AC_FIX], [box((x - .1, min(b_, 0), c - .1), (x + .1, max(b_, 0), c + .1), cast) for a, b_, c in AC_FIX[:2]],
      box((x - .15, .05, 4.55), (x + .1, .3, 4.9), cast), box((x - .15, .45, 4.95), (x + .15, .68, 5.3), cast))
+part('ac_compressor_pulley', windows(pulley(AC, RA, *REAR, steel, 7, .24), AC, .47, .6, 9, REAR[0]))
+# the clutch plate in front of the pulley: it stands still until the air conditioning runs
+part('ac_compressor_clutch', prism([(x + r_ * math.cos(q), y + r_ * math.sin(q)) for k in range(3) for r_, d in ((.44, -44), (.44, -22), (.44, 0), (.44, 22), (.44, 44), (.27, 60)) for q in [math.radians(120 * k + 90 + d)]], 'z', REAR[1] + .01, REAR[1] + .05, steel), rod((x, y, REAR[1] - .02), (x, y, REAR[1] + .09), .15, steel, 28), [rod((x + .35 * math.cos(q), y + .35 * math.sin(q), REAR[1] + .04), (x + .35 * math.cos(q), y + .35 * math.sin(q), REAR[1] + .07), .035, zinc, 12) for q in np.radians((90, 210, 330))])
 part('ac_compressor_nuts', [nut(p, (1, 0, 0), .08) for p in AC_FIX[:2]], [rod((p[0] - .55, p[1], p[2]), p, .05, zinc, 12) for p in AC_FIX[:2]])
 part('ac_compressor_bolt', bolt(AC_FIX[2], (1, 0, 0), .08, .9))
 
@@ -468,8 +490,7 @@ part('main_bearing_caps', caps)
 part('main_cap_bolts', [bolt((s * .52, -.6, z), (0, -1, 0), .08, .9) for s in (-1, 1) for z in MAINS])
 
 # ---- pistons and connecting rods
-rods, rod_bolts, pistons, rings, pins = [], [], [], [], []
-for n, fires in FIRES.items():
+for n, fires in FIRES.items():                               # each cylinder by itself, so that it can move
     right, i = n % 2 == 0, (n - 1) // 2
     side, z, q = V(1 - 2 * right, 1, 1), CYL[i] - BACK * right, THROWS[i][1]
     up = V(S45, S45, 0) * side
@@ -481,25 +502,19 @@ for n, fires in FIRES.items():
     t = V(0, 0, .1)
     big = rod(e - t, e + t, .34, iron, 40)
     cut(big, rod(e - t * 2, e + t * 2, .275, iron, 40))
-    rods += [big, loft('tool', [[tuple(p + w * a * k + V(0, 0, c * .06)) for a, c in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for p, k in ((e + d * .33, .2), (top - d * .15, .11))], iron), rod(top - t * 1.2, top + t * 1.2, .18, iron, 28)]
+    rods = [big, loft('tool', [[tuple(p + w * a * k + V(0, 0, c * .06)) for a, c in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for p, k in ((e + d * .33, .2), (top - d * .15, .11))], iron), rod(top - t * 1.2, top + t * 1.2, .18, iron, 28)]
     rods += [slab([[p + w * s * a + V(0, 0, c) for a, c in ((.28, -.09), (.42, -.09), (.42, .09), (.28, .09))] for p in (e - d * .16, e + d * .16)], iron) for s in (-1, 1)]
-    rod_bolts += [bolt(e - d * .16 + w * s * .35, -d, .045, .3) for s in (-1, 1)]
+    rod_bolts = [bolt(e - d * .16 + w * s * .35, -d, .045, .3) for s in (-1, 1)]
     crown = top + up * .315
     body = rod(crown - up * .533, crown, BORE / 2, alloy, 56)
     cut(body, rod(crown - up * .7, crown - up * .12, .41, alloy, 40))
-    pistons += [body] + [rod(top + V(0, 0, s * .17), top + V(0, 0, s * .4), .19, alloy, 24) for s in (-1, 1)]
-    rings += [rod(crown - up * (h + .012), crown - up * h, BORE / 2 + .003, dark, 56) for h in (.05, .1)] + [rod(crown - up * .165, crown - up * .145, BORE / 2 + .003, steel_dark, 56)]
-    pins.append(rod(top - V(0, 0, .375), top + V(0, 0, .375), .12, shiny, 28))
-part('connecting_rods', rods)
-part('connecting_rod_bolts', rod_bolts)
-part('pistons', pistons)
-part('piston_rings', rings)
-part('piston_pins', pins)
+    pistons = [body] + [rod(top + V(0, 0, s * .17), top + V(0, 0, s * .4), .19, alloy, 24) for s in (-1, 1)]
+    rings = [rod(crown - up * (h + .012), crown - up * h, BORE / 2 + .003, dark, 56) for h in (.05, .1)] + [rod(crown - up * .165, crown - up * .145, BORE / 2 + .003, steel_dark, 56)]
+    for name, o in (('connecting_rods', rods), ('connecting_rod_bolts', rod_bolts), ('pistons', pistons), ('piston_rings', rings), ('piston_pins', rod(top - V(0, 0, .375), top + V(0, 0, .375), .12, shiny, 28))):
+        part(f'{name}_{n}', o)
 
 # ---- camshaft, and on each cylinder what it moves: lifter, pushrod, rocker arm, spring and valve
 cam = [rod((*CAM, z - .1), (*CAM, z + .1), q / 2, shiny, 40) for z, q in zip(MAINS, (.617, .578, .574, .57, .436))] + [rod((*CAM, .55), (*CAM, LONG + .06), .15, iron, 28)]
-lifters, pushrods, arms, springs, seats = [], [], [], [], []
-valves = {'intake': [], 'exhaust': []}
 for n, fires in FIRES.items():
     right, i = n % 2 == 0, (n - 1) // 2
     side, z0 = V(1 - 2 * right, 1, 1), CYL[i] - BACK * right
@@ -517,28 +532,21 @@ for n, fires in FIRES.items():
         lobe = [(CAM[0] + .2 * math.cos(t), CAM[1] + .2 * math.sin(t)) for t in way + np.linspace(half, 2 * math.pi - half, 24)] + [(nose[0] + .08 * math.cos(t), nose[1] + .08 * math.sin(t)) for t in way + np.linspace(-half, half, 9)]
         cam.append(prism(lobe, 'z', z - .07, z + .07, shiny))
         foot = c + axis * (.2 + lift)
-        lifters += [rod(b_(*(foot + axis * .12), z), b_(*(foot + axis * .62), z), .107, steel, 24), rod(b_(*(foot + axis * .1), z - .06), b_(*(foot + axis * .1), z + .06), .1, shiny, 20)]
-        cup, end = foot + axis * .58, np.array([3.7 + lift, s * .04])
-        pushrods.append(rod(b_(*cup, z), b_(*end, z), .04, steel, 12))
-        head, tip = np.array([2.42, s * (.22 if s < 0 else .27)]), np.array([0, 0])
+        part(f'lifters_{n}{kind[0]}', [rod(b_(*(foot + axis * .12), z), b_(*(foot + axis * .62), z), .107, steel, 24), rod(b_(*(foot + axis * .1), z - .06), b_(*(foot + axis * .1), z + .06), .1, shiny, 20)])
         lean = np.array([1, s * .22]) / math.hypot(1, .22)
-        head = head - lean * lift * 1.6
+        seat = np.array([2.42, s * (.22 if s < 0 else .27)])
+        head = seat - lean * lift * 1.6                       # the arm moves the valve 1.6 times as far as the cam moves the lifter
+        cup, end = foot + axis * .58, np.array([3.7 + lift, s * (.27 - (abs((seat + lean * 1.31)[1]) - .27) / 1.6)])
+        part(f'pushrods_{n}{kind[0]}', rod(b_(*cup, z), b_(*end, z), .04, steel, 12))
         tip = head + lean * 1.31
-        valves[kind].append(tube('tool', [b_(*(head + lean * k), z0) for k in (0, .03, .1, .25, 1.31)], [r_head, r_head, .1, .04, .04], steel, sides=28, bend=False))
-        springs.append(helix(b_(*(np.array([2.42, head[1]]) + lean * .0 + (tip - head) * .0 + lean * (.72 + 1.6 * lift * 0)), z0), b_(*(tip - lean * .09), z0), .125, .026, 6, steel_dark))
-        seats.append(rod(b_(*(tip - lean * .08), z0), b_(*(tip - lean * .03), z0), .15, steel, 24))
+        part(f'{kind}_valves_{n}', tube('tool', [b_(*(head + lean * k), z0) for k in (0, .03, .1, .25, 1.31)], [r_head, r_head, .1, .04, .04], steel, sides=28, bend=False))
+        part(f'valve_springs_{n}{kind[0]}', helix(b_(*(seat + lean * .72), z0), b_(*(tip - lean * .09), z0), .125, .026, 6, steel_dark), rod(b_(*(tip - lean * .08), z0), b_(*(tip - lean * .03), z0), .15, steel, 24))
         pivot = b_(3.78, s * .27, 0)
-        arms.append(tube('tool', [b_(*(end + np.array([.03, 0])), z), pivot + V(0, 0, z0 + dz * .62), b_(*(tip + lean * .03), z0)], [.055, .1, .055], steel, bend=False))
+        part(f'rocker_arms_{n}{kind[0]}', tube('tool', [b_(*(end + np.array([.03, 0])), z), pivot + V(0, 0, z0 + dz * .62), b_(*(tip + lean * .03), z0)], [.055, .1, .055], steel, bend=False))
 part('camshaft', cam)
-part('lifters', lifters)
-part('pushrods', pushrods)
-part('rocker_arms', arms)
 SHAFT = [C0 + .2 + (C1 - C0 - .4) * f for f in (0, .25, .5, .75, 1)]
 part('rocker_shafts', [rod(B(3.78, s * .27, C0 + .15 - BACK * right) * V(1 - 2 * right, 1, 1), B(3.78, s * .27, C1 - .15 - BACK * right) * V(1 - 2 * right, 1, 1), .075, shiny, 24) for s in (-1, 1) for right in (0, 1)])
 part('rocker_shaft_bolts', [bolt(B(3.84, s * .27, z - BACK * right) * V(1 - 2 * right, 1, 1), ALONG * V(1 - 2 * right, 1, 1), .045, .45) for s in (-1, 1) for right in (0, 1) for z in SHAFT])
-part('valve_springs', springs, seats)
-for kind, o in valves.items():
-    part(f'{kind}_valves', o)
 
 # ---- timing chain, what it runs on, and the oil pump
 part('cam_phaser', rod((*CAM, LONG + .19), (*CAM, LONG + .27), .57, steel, 48), turn([(.2, LONG + .05), (.6, LONG + .05), (.6, LONG + .17), (.2, LONG + .17)], CAM, iron), [rod((CAM[0] + .62 * math.cos(q), CAM[1] + .62 * math.sin(q), LONG + .08), (CAM[0] + .62 * math.cos(q), CAM[1] + .62 * math.sin(q), LONG + .14), .035, iron, 8) for q in np.linspace(0, 2 * math.pi, 48, endpoint=False)])

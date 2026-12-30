@@ -104,8 +104,8 @@ hub = HUB[0]
 put('front_halfshaft', tube('tool', [(t, y - (t - CV) * .016, 0) for t in (CV, CV + .08, CV + .75, CV + .85)], [.38, .45, .45, .38], steel, sides=36, bend=False),
     tube('tool', [(CV + .8 + i * .075, y - .013, 0) for i in range(12)], [(.43 if i % 2 else .35) - i * .017 for i in range(12)], rubber, sides=32, bend=False),
     rod((CV + .7, y - .01, 0), (6.9, TIRE + .02, 0), .14, steel),
-    tube('tool', [(6.6 + i * .05, TIRE + .01, 0) for i in range(10)], [(.22 if i % 2 else .16) + i * .026 for i in range(10)], rubber, sides=32, bend=False),
-    tube('tool', [(t, TIRE, 0) for t in (7.05, 7.12, 7.45, 7.68, 7.76)], [.42, .48, .5, .42, .29], steel, sides=36, bend=False), rod((7.7, TIRE, 0), (hub + .355, TIRE, 0), .285, steel, 28))
+    tube('tool', [(6.6 + i * .05, TIRE + .01, 0) for i in range(10)], [(.22 if i % 2 else .16) + i * .026 for i in range(10)], rubber, sides=32, bend=False))
+put('front_halfshaft_outer', tube('tool', [(t, TIRE, 0) for t in (7.05, 7.12, 7.45, 7.68, 7.76)], [.42, .48, .5, .42, .29], steel, sides=36, bend=False), rod((7.7, TIRE, 0), (hub + .355, TIRE, 0), .285, steel, 28))   # turns with the wheel
 put('front_hub_nut', tube('tool', [(hub + .125, TIRE, 0), (hub + .16, TIRE, 0)], .43, zinc, sides=32), tube('tool', [(hub + .125, TIRE, 0), (hub + .34, TIRE, 0)], .38, zinc, sides=6))
 
 # ---- front driveshaft
