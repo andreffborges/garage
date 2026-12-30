@@ -228,8 +228,8 @@ export default {
     rear: { name: 'Rear caliper', part: 'rearPistons', parts: ['rearPistonSeals', 'rearHoseWashers'], procedures: ['openHood', 'loosenNuts', 'raiseRear', 'rearWheelsOff', 'overhaulRear', 'closeTank', 'rearWheelsOn', 'lowerRear', 'tightenNuts', 'finishBrakes', 'closeHood'] },
   } },
   brakeHoses: { ask: 'Which hose?', ends: {
-    front: { name: 'Front hose', part: 'frontBrakeHose', parts: ['frontBrakeHose', 'frontHoseWashers'], procedures: ['openHood', 'loosenNuts', 'raiseWholeCar', 'frontWheelsOff', 'rearWheelsOff', 'hoseFront', 'bleedRearRight', 'bleedRearLeft', 'bleedFrontRight', 'bleedFrontLeft', 'closeTank', 'frontWheelsOn', 'rearWheelsOn', 'lowerWholeCar', 'tightenNuts', 'finishBrakes', 'closeHood'] },
-    rear: { name: 'Rear hose', part: 'rearBrakeHose', parts: ['rearBrakeHose', 'rearHoseWashers'], procedures: ['openHood', 'loosenNuts', 'raiseWholeCar', 'frontWheelsOff', 'rearWheelsOff', 'hoseRear', 'bleedRearRight', 'bleedRearLeft', 'bleedFrontRight', 'bleedFrontLeft', 'closeTank', 'frontWheelsOn', 'rearWheelsOn', 'lowerWholeCar', 'tightenNuts', 'finishBrakes', 'closeHood'] },
+    front: { name: 'Front hose', part: 'frontBrakeHose', parts: ['frontBrakeHose', 'frontHoseWashers'], procedures: ['openHood', 'loosenNuts', 'raiseWholeCar', 'frontWheelsOff', 'rearWheelsOff', 'hoseFront', 'openTank', 'bleedRearRight', 'bleedRearLeft', 'bleedFrontRight', 'bleedFrontLeft', 'closeTank', 'frontWheelsOn', 'rearWheelsOn', 'lowerWholeCar', 'tightenNuts', 'finishBrakes', 'closeHood'] },
+    rear: { name: 'Rear hose', part: 'rearBrakeHose', parts: ['rearBrakeHose', 'rearHoseWashers'], procedures: ['openHood', 'loosenNuts', 'raiseWholeCar', 'frontWheelsOff', 'rearWheelsOff', 'hoseRear', 'openTank', 'bleedRearRight', 'bleedRearLeft', 'bleedFrontRight', 'bleedFrontLeft', 'closeTank', 'frontWheelsOn', 'rearWheelsOn', 'lowerWholeCar', 'tightenNuts', 'finishBrakes', 'closeHood'] },
   } },
   // code groups and values: the ABS and DSC part of the 2007 manual
   absLight: {

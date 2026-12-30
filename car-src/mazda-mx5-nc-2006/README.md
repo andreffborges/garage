@@ -214,6 +214,7 @@ From [23] too, B.
 | Fuel rail bolts, fuel pump screws, tank bolts | 20 to 26, 1.5 to 2.6, 21.6 to 30.4 N·m |
 | Steering pump bolts, pressure pipe bolt | 18.6 to 25.5, 29.4 to 44.1 N·m |
 | Steering rack bolts, joint bolt, return pipe | 74.4 to 104.8, 17.6 to 26.5, 27.5 to 39.2 N·m |
+| Pressure pipe at the rack: hollow bolt, bolt of its holder | 29.4 to 44.1, 7.8 to 10.8 N·m |
 | Steering wheel nut, play at the rim | 39.2 to 49.0 N·m, 0 to 30 mm |
 | Power steering system | 1.19 L, 7.55 to 8.05 MPa |
 | Front stabilizer brackets | 34.7 to 50.0 N·m |
